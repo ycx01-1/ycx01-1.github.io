@@ -29,7 +29,7 @@ layout: page
   var search = document.getElementById('resource-search');
   var items = [];
   var activeCategory = '全部';
-  var workflowUrl = 'https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/delete-resource.yml';
+  var workflowUrl = 'https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/remove-resource.yml';
 
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {

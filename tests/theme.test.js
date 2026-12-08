@@ -15,10 +15,10 @@ test('uses the local tech-dark theme and defines core layouts', () => {
 
 test('resource library exposes delete tooling', () => {
   assert.ok(fs.existsSync(path.join(root, 'tools/delete-resource.js')), 'missing delete script');
-  assert.ok(fs.existsSync(path.join(root, '.github/workflows/delete-resource.yml')), 'missing delete workflow');
+  assert.ok(fs.existsSync(path.join(root, '.github/workflows/remove-resource.yml')), 'missing delete workflow');
   // 删除入口用关键词搜索（string 输入 + 脚本模糊匹配），不再写死下拉选项
-  assert.match(read('.github/workflows/delete-resource.yml'), /type: string/);
-  assert.doesNotMatch(read('.github/workflows/delete-resource.yml'), /type: choice/);
+  assert.match(read('.github/workflows/remove-resource.yml'), /type: string/);
+  assert.doesNotMatch(read('.github/workflows/remove-resource.yml'), /type: choice/);
   assert.match(read('tools/delete-resource.js'), /toLowerCase/);
 });
 
