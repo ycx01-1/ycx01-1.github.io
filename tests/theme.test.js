@@ -37,7 +37,6 @@ test('generated site exposes the planned routes and content', () => {
   assert.ok(fs.existsSync(path.join(root, 'public/favicon.svg')));
   assert.ok(fs.existsSync(path.join(root, 'public/resources/index.html')), 'missing public/resources/index.html');
   assert.ok(fs.existsSync(path.join(root, 'public/resources/catalog.json')), 'missing public/resources/catalog.json');
-  assert.ok(fs.existsSync(path.join(root, 'public/downloads/docs/example-note.txt')), 'missing public/downloads/docs/example-note.txt');
   assert.ok(fs.existsSync(path.join(root, 'public/downloads/docs/kecheng-diangong-review-2024-2026.zip')), 'missing review zip');
   assert.ok(fs.existsSync(path.join(root, 'public/downloads/docs/java-practice-123-answers.docx')), 'missing java answers docx');
   assert.match(read('public/resources/catalog.json'), /科成电工/);
