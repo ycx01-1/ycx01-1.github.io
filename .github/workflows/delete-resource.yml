@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   delete:
@@ -29,6 +30,7 @@ jobs:
         run: node tools/delete-resource.js "$RESOURCE_ID"
 
       - name: Commit and push
+        id: commit
         env:
           RESOURCE_ID: ${{ inputs.resource_id }}
         run: |
@@ -37,7 +39,15 @@ jobs:
           git add -A
           if git diff --cached --quiet; then
             echo "没有检测到改动"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: 删除资料 $RESOURCE_ID"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger deployment
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
