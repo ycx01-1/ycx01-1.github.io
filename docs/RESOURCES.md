@@ -83,23 +83,25 @@ themes/tech-dark/
 
 因为博客是纯静态站点，资料库页面上不能直接放“谁都能点”的删除按钮，否则任何人都能删你的资料。所以删除走下面两种方式，本质都是改仓库并自动重新发布。
 
-### 方式一：GitHub 网页一键删除（推荐）
+### 方式一：GitHub 网页删除（推荐）
 
-1. 打开资料库页面 https://ycx01-1.github.io/resources/ ，点击目标卡片上的「移除」按钮。它会自动复制该资料的**标识**（本站文件是 `/downloads/...` 路径，外部链接是完整 URL，也可以直接用标题），并直接打开 GitHub 删除页面。
-2. 在打开的页面上点击 **Run workflow**，在输入框里粘贴刚才复制的标识，再点 **Run workflow**。
-3. 工作流会自动删除文件、更新 `catalog.json`、提交推送，并触发站点重新发布。
+1. 打开资料库页面 https://ycx01-1.github.io/resources/ ，点击目标卡片上的「移除」按钮，**直接跳到 GitHub 删除页面**（需要登录你的账号）。不用再复制任何标识。
+2. 点页面右侧的 **Run workflow**，在输入框里输入资料名的**任意关键词**（如 `java`、`电工`、`练手`），再点一次 **Run workflow**。
+3. 工作流会自动删除文件、更新 `catalog.json`、提交推送，并触发站点重新发布，约 1 分钟生效。
 
-> GitHub 目前不支持通过链接预填 workflow 参数，所以还差最后一步粘贴；但页面跳转和复制都是自动完成的。
+> GitHub 网页版的 workflow 下拉框**不支持搜索**（官方尚未实现），所以这里改成了关键词输入：脚本会按标题、路径、外链、标签做模糊匹配；输错会列出当前所有资料。好处是以后新增资料不用再手动同步下拉选项。
 
 ### 方式二：本地命令行删除
 
-在博客根目录执行（参数用页面上复制的标识）：
+在博客根目录执行（参数可以是标题、关键词、文件路径或外链）：
 
 ```bash
-node tools/delete-resource.js /downloads/docs/示例文件.docx
+node tools/delete-resource.js "练手"
 # 或者
 pnpm run resource:delete -- /downloads/docs/示例文件.docx
 ```
+
+> 在 Git Bash 里传以 `/` 开头的路径时，MSYS 会自动把它改写成 Git 安装目录，需加 `MSYS_NO_PATHCONV=1` 前缀；用中文标题或关键词则不受影响。
 
 脚本会从 `catalog.json` 移除条目、删除对应的本地文件（仅限 `source/downloads/` 目录内），然后你手动提交即可：
 

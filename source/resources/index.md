@@ -29,6 +29,7 @@ layout: page
   var search = document.getElementById('resource-search');
   var items = [];
   var activeCategory = '全部';
+  var workflowUrl = 'https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/delete-resource.yml';
 
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
@@ -77,7 +78,7 @@ layout: page
         '<div class="resource-card-footer">' +
           '<span class="resource-size">' + escapeHtml(item.size || '') + '</span>' +
           '<span class="resource-actions">' +
-            '<button type="button" class="resource-remove" data-id="' + escapeHtml(item.file || item.url || item.title) + '" title="打开 GitHub 删除页面并复制资料标识">移除</button>' +
+            '<a class="resource-remove" href="' + workflowUrl + '" target="_blank" rel="noopener" title="打开 GitHub 删除页面（需登录你的账号）">移除</a>' +
             '<span class="resource-action-divider"></span>' +
             '<a class="resource-download" href="' + escapeHtml(url) + '"' +
               (external
@@ -113,18 +114,6 @@ layout: page
   }
 
   search.addEventListener('input', render);
-
-  grid.addEventListener('click', function (event) {
-    var button = event.target.closest('.resource-remove');
-    if (!button) return;
-    var id = button.getAttribute('data-id');
-    var workflowUrl = 'https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/delete-resource.yml';
-    // 同步弹窗直接显示并预填正确的资料标识，用户肉眼可见、手动复制。
-    // 不再依赖 clipboard.writeText + 跳转：失焦会导致异步复制被拒、剪贴板残留旧内容。
-    var tip = '请复制下面输入框里的资料标识（已填好当前这条资料，手动全选复制即可），然后点「确定」打开 GitHub 删除页面。\n\n在 GitHub 页面点右侧「Run workflow」，把标识粘到弹出的表单里，再点一次 Run workflow。注意不是页面顶部的搜索框。';
-    window.prompt(tip, id);
-    window.open(workflowUrl, '_blank', 'noopener');
-  });
 
   // 加时间戳 + no-store，绕过浏览器与 CDN 缓存，部署后刷新即可看到最新目录
   fetch('/resources/catalog.json?t=' + Date.now(), { cache: 'no-store' })

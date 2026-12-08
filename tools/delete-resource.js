@@ -6,7 +6,7 @@ const catalogPath = path.join(root, 'source', 'resources', 'catalog.json');
 const id = process.argv[2];
 
 if (!id) {
-  console.error('用法: node tools/delete-resource.js <资料文件路径 / 外链 / 标题>');
+  console.error('用法: node tools/delete-resource.js <资料标题 / 关键词 / 文件路径 / 外链>');
   process.exit(1);
 }
 
@@ -18,13 +18,29 @@ try {
   process.exit(1);
 }
 
-const index = catalog.findIndex((item) => item.file === id || item.url === id || item.title === id);
+let index = catalog.findIndex((item) => item.file === id || item.url === id || item.title === id);
 
 if (index === -1) {
-  console.error(`未找到资料: ${id}`);
-  console.error('当前资料列表:');
-  catalog.forEach((item) => console.error(`  - ${item.title}  (${item.file || item.url})`));
-  process.exit(1);
+  // 精确匹配不到时，按关键词模糊搜索：标题、路径、外链、标签命中即可
+  const needle = id.toLowerCase();
+  const matches = catalog.filter((item) => {
+    const haystack = [item.title, item.file, item.url, (item.tags || []).join(' ')]
+      .filter(Boolean).join(' ').toLowerCase();
+    return haystack.indexOf(needle) !== -1;
+  });
+  if (matches.length === 1) {
+    index = catalog.indexOf(matches[0]);
+    console.log(`关键词「${id}」匹配到：${matches[0].title}`);
+  } else if (matches.length > 1) {
+    console.error(`关键词「${id}」匹配到 ${matches.length} 条资料，请写得更具体：`);
+    matches.forEach((item) => console.error(`  - ${item.title}`));
+    process.exit(1);
+  } else {
+    console.error(`未找到资料: ${id}`);
+    console.error('当前资料列表：');
+    catalog.forEach((item) => console.error(`  - ${item.title}  (${item.file || item.url})`));
+    process.exit(1);
+  }
 }
 
 const item = catalog[index];

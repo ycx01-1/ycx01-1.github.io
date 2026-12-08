@@ -16,6 +16,10 @@ test('uses the local tech-dark theme and defines core layouts', () => {
 test('resource library exposes delete tooling', () => {
   assert.ok(fs.existsSync(path.join(root, 'tools/delete-resource.js')), 'missing delete script');
   assert.ok(fs.existsSync(path.join(root, '.github/workflows/delete-resource.yml')), 'missing delete workflow');
+  // 删除入口用关键词搜索（string 输入 + 脚本模糊匹配），不再写死下拉选项
+  assert.match(read('.github/workflows/delete-resource.yml'), /type: string/);
+  assert.doesNotMatch(read('.github/workflows/delete-resource.yml'), /type: choice/);
+  assert.match(read('tools/delete-resource.js'), /toLowerCase/);
 });
 
 test('generated site exposes the planned routes and content', () => {
@@ -43,6 +47,8 @@ test('generated site exposes the planned routes and content', () => {
   assert.match(read('public/resources/catalog.json'), /java练习123/);
   assert.match(read('public/index.html'), /资料库/);
   assert.match(read('public/resources/index.html'), /resource-remove/);
+  // 移除按钮直接跳转到 GitHub 工作流，不再弹窗要求复制标识
+  assert.doesNotMatch(read('public/resources/index.html'), /window\.prompt/);
   assert.match(read('public/css/style.css'), /\.resource-remove/);
   assert.match(read('public/css/style.css'), /scroll-margin-top:\s*96px/);
   assert.match(read('public/index.html'), /style\.css\?v=20260823-2/);
