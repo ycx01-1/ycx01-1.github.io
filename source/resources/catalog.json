@@ -50,16 +50,5 @@
       "Hexo",
       "文档"
     ]
-  },
-  {
-    "title": "临时测试条目（自动删除）",
-    "description": "用于验证删除工作流提速，会被自动删除。",
-    "category": "测试",
-    "url": "https://example.com/delete-speed-test",
-    "size": "外部站点",
-    "updated": "2026-12-08",
-    "tags": [
-      "测试"
-    ]
   }
 ]
