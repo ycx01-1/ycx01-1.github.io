@@ -140,7 +140,8 @@ layout: page
     }
   });
 
-  fetch('/resources/catalog.json')
+  // 加时间戳 + no-store，绕过浏览器与 CDN 缓存，部署后刷新即可看到最新目录
+  fetch('/resources/catalog.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (response) {
       if (!response.ok) throw new Error('catalog.json ' + response.status);
       return response.json();
