@@ -10,6 +10,7 @@ on:
         options:
           - 'java练习123 纯答案版（连续排版）'
           - '科成电工 24-26 年 复习资料'
+          - '练手资料 2：下拉框删除测试'
 
 permissions:
   contents: write

@@ -26,5 +26,18 @@
       "复习",
       "课程资料"
     ]
+  },
+  {
+    "title": "练手资料 2：下拉框删除测试",
+    "description": "专门测试新版下拉框删除功能，不用复制粘贴，直接在 GitHub 下拉框选它即可删除。",
+    "category": "练手",
+    "file": "/downloads/docs/practice-delete-me-2.txt",
+    "downloadName": "练手资料2.txt",
+    "size": "约 1 KB",
+    "updated": "2026-12-08",
+    "tags": [
+      "练手",
+      "测试"
+    ]
   }
 ]
