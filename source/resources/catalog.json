@@ -1,5 +1,15 @@
 [
   {
+    "title": "科成电工 24-26 年 复习资料",
+    "description": "课程复习资料合集，包含微积分、电路分析、模电数电、单片机、计算机网络等科目的试卷与笔记。",
+    "category": "复习资料",
+    "file": "/downloads/docs/kecheng-diangong-review-2024-2026.zip",
+    "downloadName": "科成电工 24-26 年 复习资料.zip",
+    "size": "46 MB",
+    "updated": "2026-12-08",
+    "tags": ["电工", "复习", "课程资料"]
+  },
+  {
     "title": "示例资料：资料库使用说明",
     "description": "一份可以直接下载的示例文本，里面写了新增资料的完整流程。熟悉之后把这条删掉即可。",
     "category": "使用说明",

@@ -77,7 +77,10 @@ layout: page
         '<div class="resource-card-footer">' +
           '<span class="resource-size">' + escapeHtml(item.size || '') + '</span>' +
           '<a class="resource-download" href="' + escapeHtml(url) + '"' +
-            (external ? ' target="_blank" rel="noopener"' : ' download') + '>' +
+            (external
+              ? ' target="_blank" rel="noopener"'
+              : ' download' + (item.downloadName ? '="' + escapeHtml(item.downloadName) + '"' : '')) +
+            '>' +
             (external ? '访问链接 ↗' : '下载 ↓') +
           '</a>' +
         '</div>';

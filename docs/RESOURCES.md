@@ -66,6 +66,7 @@ themes/tech-dark/
 | `category` | 否 | 分类名，相同分类会自动聚合成筛选按钮 |
 | `file` | 二选一 | 本站文件路径，以 `/downloads/` 开头 |
 | `url` | 二选一 | 外部链接，填了它就会忽略 `file`，卡片显示“访问链接 ↗” |
+| `downloadName` | 否 | 下载时保存的文件名。服务器上的文件建议用英文命名，用这个字段让下载文件保留中文原名 |
 | `size` | 否 | 文件大小或来源标记，例如 `2.4 MB` |
 | `updated` | 否 | 更新日期，格式 `YYYY-MM-DD` |
 | `tags` | 否 | 标签数组，会参与搜索 |
@@ -74,7 +75,7 @@ themes/tech-dark/
 
 - **公开可见**：仓库是 public，GitHub Pages 也是公开的。`source/downloads/` 里的任何文件任何人都能访问，不要上传隐私、密钥或未授权内容。
 - **文件大小**：GitHub 单文件上限 100 MB，但仓库太大会拖慢构建。建议单个文件控制在 20 MB 以内；更大的资料用网盘、对象存储或 release 附件，然后在 `catalog.json` 里用 `url` 字段引用。
-- **文件名**：尽量用英文、数字和短横线（`my-template.xlsx`），避免空格、中文和特殊字符导致 URL 编码问题。中文标题写在 `title` 字段里就好。
+- **文件名**：尽量用英文、数字和短横线（`my-template.xlsx`），避免空格、中文和特殊字符导致 URL 编码问题。中文标题写在 `title` 字段里；想让下载文件保留中文原名，再填 `downloadName` 字段。
 - **分类命名**：`category` 字段直接用中文即可，筛选按钮会自动生成。
 - **本地预览**：在博客根目录执行 `pnpm install && pnpm run server`，然后访问 `http://localhost:4000/resources/`。
 - **删除资料**：同时删除 `source/downloads/` 里的文件和 `catalog.json` 里对应的条目，再推送即可。
