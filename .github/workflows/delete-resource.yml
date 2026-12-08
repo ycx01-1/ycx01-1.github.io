@@ -1,4 +1,4 @@
-name: Delete Resource
+name: 删除资料（点右侧 Run workflow，粘贴资料标识）
 
 on:
   workflow_dispatch:
