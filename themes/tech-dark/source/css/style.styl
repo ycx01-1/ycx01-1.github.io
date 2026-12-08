@@ -675,6 +675,147 @@ a
   border-top 1px solid var(--line)
   color var(--muted)
   font-size 13px
+.admin-token-box, .admin-search-box
+  margin 22px 0
+  padding 20px
+  border 1px solid var(--line)
+  background var(--surface)
+.admin-token-row
+  display flex
+  align-items center
+  flex-wrap wrap
+  gap 10px
+.admin-token-row label, .admin-search-box label
+  font-size 13px
+  color var(--muted)
+.admin-token-row input, .admin-search-box input
+  flex 1 1 260px
+  min-width 0
+  padding 9px 12px
+  border 1px solid var(--line)
+  border-radius 4px
+  background var(--bg)
+  color var(--text)
+  font-family 'IBM Plex Mono', monospace
+  font-size 12px
+  &:focus
+    outline none
+    border-color var(--accent)
+.admin-btn
+  padding 9px 14px
+  border 1px solid var(--accent)
+  border-radius 4px
+  background var(--accent)
+  color var(--bg)
+  font-family 'IBM Plex Mono', monospace
+  font-size 12px
+  cursor pointer
+  transition opacity .2s ease
+  &:hover
+    opacity .82
+  &:disabled
+    opacity .5
+    cursor not-allowed
+.admin-btn-ghost
+  background transparent
+  color var(--muted)
+  border-color var(--line)
+  &:hover
+    color var(--text)
+    border-color var(--muted)
+.admin-btn-danger
+  background #da3633
+  border-color #da3633
+  color #fff
+.admin-status, .admin-count, .admin-message
+  margin 10px 0 0
+  font-size 12px
+  color var(--muted)
+.admin-status.is-ok, .admin-message.is-ok
+  color var(--accent)
+.admin-status.is-error, .admin-message.is-error
+  color #ff7b72
+.admin-help
+  margin 14px 0
+  font-size 13px
+  color var(--muted)
+  summary
+    cursor pointer
+    color var(--accent)
+  ol
+    padding-left 20px
+  code
+    color var(--text)
+.admin-results
+  display flex
+  flex-direction column
+  gap 10px
+.admin-item
+  display flex
+  align-items center
+  justify-content space-between
+  flex-wrap wrap
+  gap 12px
+  padding 16px 18px
+  border 1px solid var(--line)
+  background var(--surface)
+.admin-item-main
+  flex 1 1 260px
+  min-width 0
+  h3
+    margin 0 0 4px
+    font-size 15px
+.admin-item-meta
+  margin 0
+  color var(--muted)
+  font-family 'IBM Plex Mono', monospace
+  font-size 11px
+  overflow-wrap anywhere
+.admin-delete
+  padding 6px 14px
+  border 1px solid #da3633
+  border-radius 4px
+  background transparent
+  color #ff7b72
+  font-family 'IBM Plex Mono', monospace
+  font-size 12px
+  cursor pointer
+  &:hover
+    background #da3633
+    color #fff
+.admin-empty
+  padding 24px
+  border 1px dashed var(--line)
+  color var(--muted)
+  text-align center
+.admin-confirm-overlay
+  position fixed
+  inset 0
+  z-index 100
+  display flex
+  align-items center
+  justify-content center
+  padding 20px
+  background rgba(0, 0, 0, .65)
+  &[hidden]
+    display none
+.admin-confirm-box
+  width min(100%, 440px)
+  padding 24px
+  border 1px solid var(--line)
+  border-radius 6px
+  background var(--surface)
+  h3
+    margin 0 0 12px
+    font-size 18px
+.admin-confirm-hint
+  color var(--muted)
+  font-size 13px
+.admin-confirm-actions
+  display flex
+  justify-content flex-end
+  gap 10px
+  margin-top 20px
 @media (max-width: 800px)
   .container
     width calc(100% - 32px)
@@ -713,6 +854,10 @@ a
     grid-template-columns 1fr
   .resource-toolbar input
     min-width 100%
+  .admin-token-row input, .admin-search-box input
+    min-width 100%
+  .admin-item
+    align-items flex-start
   .article-content
     table
       display block

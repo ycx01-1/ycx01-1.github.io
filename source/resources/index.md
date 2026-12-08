@@ -20,6 +20,7 @@ layout: page
 <p class="resource-note">
   想新增一份资料？把文件放进 <code>source/downloads/</code> 对应目录，再在 <code>source/resources/catalog.json</code> 里加一条记录即可。
   注意：仓库是公开的，放在这里的任何文件都可被任何人访问，请不要上传隐私内容。
+  管理（新增/删除）资料用 <a href="/manage/" style="color: var(--accent)">资料管理页</a>。
 </p>
 
 <script>
@@ -29,7 +30,7 @@ layout: page
   var search = document.getElementById('resource-search');
   var items = [];
   var activeCategory = '全部';
-  var workflowUrl = 'https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/remove-resource.yml';
+  var workflowUrl = '/manage/';
 
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
@@ -78,7 +79,7 @@ layout: page
         '<div class="resource-card-footer">' +
           '<span class="resource-size">' + escapeHtml(item.size || '') + '</span>' +
           '<span class="resource-actions">' +
-            '<a class="resource-remove" href="' + workflowUrl + '" target="_blank" rel="noopener" title="打开 GitHub 删除页面（需登录你的账号）">移除</a>' +
+            '<a class="resource-remove" href="' + workflowUrl + '" title="打开资料管理页面">移除</a>' +
             '<span class="resource-action-divider"></span>' +
             '<a class="resource-download" href="' + escapeHtml(url) + '"' +
               (external

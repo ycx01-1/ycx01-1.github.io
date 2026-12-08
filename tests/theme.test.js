@@ -20,6 +20,13 @@ test('resource library exposes delete tooling', () => {
   assert.match(read('.github/workflows/remove-resource.yml'), /type: string/);
   assert.doesNotMatch(read('.github/workflows/remove-resource.yml'), /type: choice/);
   assert.match(read('tools/delete-resource.js'), /toLowerCase/);
+  // 管理页：浏览器直连 GitHub 接口，令牌只存本机
+  assert.ok(fs.existsSync(path.join(root, 'source/manage/index.md')), 'missing manage page');
+  const manage = read('source/manage/index.md');
+  assert.match(manage, /api\.github\.com\/repos\/ycx01-1\/ycx01-1\.github\.io\/actions\/workflows\/remove-resource\.yml\/dispatches/);
+  assert.match(manage, /localStorage/);
+  assert.match(manage, /admin-search/);
+  assert.doesNotMatch(manage, /window\.prompt/);
 });
 
 test('generated site exposes the planned routes and content', () => {
@@ -40,6 +47,9 @@ test('generated site exposes the planned routes and content', () => {
   assert.match(read('public/feed.xml'), /<rss version="2\.0">/);
   assert.ok(fs.existsSync(path.join(root, 'public/favicon.svg')));
   assert.ok(fs.existsSync(path.join(root, 'public/resources/index.html')), 'missing public/resources/index.html');
+  assert.ok(fs.existsSync(path.join(root, 'public/manage/index.html')), 'missing public/manage/index.html');
+  assert.match(read('public/manage/index.html'), /admin-results/);
+  assert.match(read('public/css/style.css'), /\.admin-confirm-overlay/);
   assert.ok(fs.existsSync(path.join(root, 'public/resources/catalog.json')), 'missing public/resources/catalog.json');
   assert.ok(fs.existsSync(path.join(root, 'public/downloads/docs/kecheng-diangong-review-2024-2026.zip')), 'missing review zip');
   assert.ok(fs.existsSync(path.join(root, 'public/downloads/docs/java-practice-123-answers.docx')), 'missing java answers docx');
