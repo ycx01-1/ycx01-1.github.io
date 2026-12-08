@@ -638,6 +638,22 @@ a
   font-family 'IBM Plex Mono', monospace
   font-size 12px
   white-space nowrap
+.resource-actions
+  display flex
+  align-items center
+  gap 12px
+.resource-remove
+  padding 4px 8px
+  border 1px solid var(--line)
+  border-radius 4px
+  background transparent
+  color var(--muted)
+  font-family 'IBM Plex Mono', monospace
+  font-size 10px
+  cursor pointer
+  &:hover
+    border-color var(--accent)
+    color var(--accent)
 .resource-empty
   grid-column 1 / -1
   padding 30px

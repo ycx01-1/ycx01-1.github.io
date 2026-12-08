@@ -76,13 +76,16 @@ layout: page
         (tags ? '<div class="resource-tags">' + tags + '</div>' : '') +
         '<div class="resource-card-footer">' +
           '<span class="resource-size">' + escapeHtml(item.size || '') + '</span>' +
-          '<a class="resource-download" href="' + escapeHtml(url) + '"' +
-            (external
-              ? ' target="_blank" rel="noopener"'
-              : ' download' + (item.downloadName ? '="' + escapeHtml(item.downloadName) + '"' : '')) +
-            '>' +
-            (external ? '访问链接 ↗' : '下载 ↓') +
-          '</a>' +
+          '<span class="resource-actions">' +
+            '<button type="button" class="resource-remove" data-id="' + escapeHtml(item.file || item.url || item.title) + '" title="复制资料标识，用于删除">删除</button>' +
+            '<a class="resource-download" href="' + escapeHtml(url) + '"' +
+              (external
+                ? ' target="_blank" rel="noopener"'
+                : ' download' + (item.downloadName ? '="' + escapeHtml(item.downloadName) + '"' : '')) +
+              '>' +
+              (external ? '访问链接 ↗' : '下载 ↓') +
+            '</a>' +
+          '</span>' +
         '</div>';
       grid.appendChild(card);
     });
@@ -109,6 +112,25 @@ layout: page
   }
 
   search.addEventListener('input', render);
+
+  grid.addEventListener('click', function (event) {
+    var button = event.target.closest('.resource-remove');
+    if (!button) return;
+    var id = button.getAttribute('data-id');
+    var tip = '已复制资料标识。请到 GitHub 仓库 → Actions → Delete Resource 粘贴并运行，即可删除该资料并自动重新发布。';
+    function reset() { button.textContent = '删除'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(id).then(function () {
+        button.textContent = '已复制 ✓';
+        window.alert(tip + '\n\n' + id);
+        setTimeout(reset, 2000);
+      }).catch(function () {
+        window.prompt('复制下面的资料标识，到 GitHub Actions → Delete Resource 粘贴运行：', id);
+      });
+    } else {
+      window.prompt('复制下面的资料标识，到 GitHub Actions → Delete Resource 粘贴运行：', id);
+    }
+  });
 
   fetch('/resources/catalog.json')
     .then(function (response) {

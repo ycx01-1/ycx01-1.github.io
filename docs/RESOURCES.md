@@ -78,4 +78,32 @@ themes/tech-dark/
 - **文件名**：尽量用英文、数字和短横线（`my-template.xlsx`），避免空格、中文和特殊字符导致 URL 编码问题。中文标题写在 `title` 字段里；想让下载文件保留中文原名，再填 `downloadName` 字段。
 - **分类命名**：`category` 字段直接用中文即可，筛选按钮会自动生成。
 - **本地预览**：在博客根目录执行 `pnpm install && pnpm run server`，然后访问 `http://localhost:4000/resources/`。
-- **删除资料**：同时删除 `source/downloads/` 里的文件和 `catalog.json` 里对应的条目，再推送即可。
+
+## 删除一份资料
+
+因为博客是纯静态站点，资料库页面上不能直接放“谁都能点”的删除按钮，否则任何人都能删你的资料。所以删除走下面两种方式，本质都是改仓库并自动重新发布。
+
+### 方式一：GitHub 网页一键删除（推荐）
+
+1. 打开资料库页面 https://ycx01-1.github.io/resources/ ，点击目标卡片上的「删除」按钮。它会复制该资料的**标识**（本站文件是 `/downloads/...` 路径，外部链接是完整 URL，也可以直接用标题），并提示你下一步。
+2. 打开仓库的 Actions 页面：https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/delete-resource.yml
+3. 点击右侧 **Run workflow**，在输入框里粘贴刚才复制的标识，再点 **Run workflow**。
+4. 工作流会自动删除文件、更新 `catalog.json`、提交推送，并触发站点重新发布。
+
+### 方式二：本地命令行删除
+
+在博客根目录执行（参数用页面上复制的标识）：
+
+```bash
+node tools/delete-resource.js /downloads/docs/示例文件.docx
+# 或者
+pnpm run resource:delete -- /downloads/docs/示例文件.docx
+```
+
+脚本会从 `catalog.json` 移除条目、删除对应的本地文件（仅限 `source/downloads/` 目录内），然后你手动提交即可：
+
+```bash
+git add -A && git commit -m "chore: 删除资料" && git push
+```
+
+如果不想删除真实资料，可以先用不存在的标识试一下，脚本会打印当前所有资料列表并安全退出。

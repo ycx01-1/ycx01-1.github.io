@@ -7,7 +7,8 @@
     "test": "node --test tests/theme.test.js",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server",
+    "resource:delete": "node tools/delete-resource.js"
   },
   "hexo": {
     "version": "8.1.2"

@@ -13,6 +13,11 @@ test('uses the local tech-dark theme and defines core layouts', () => {
   }
 });
 
+test('resource library exposes delete tooling', () => {
+  assert.ok(fs.existsSync(path.join(root, 'tools/delete-resource.js')), 'missing delete script');
+  assert.ok(fs.existsSync(path.join(root, '.github/workflows/delete-resource.yml')), 'missing delete workflow');
+});
+
 test('generated site exposes the planned routes and content', () => {
   for (const file of ['index.html', 'about/index.html', 'archives/index.html', 'categories/index.html', 'tags/index.html']) {
     assert.ok(fs.existsSync(path.join(root, 'public', file)), `missing public/${file}; run npm run build first`);
@@ -38,6 +43,8 @@ test('generated site exposes the planned routes and content', () => {
   assert.match(read('public/resources/catalog.json'), /科成电工/);
   assert.match(read('public/resources/catalog.json'), /java练习123/);
   assert.match(read('public/index.html'), /资料库/);
+  assert.match(read('public/resources/index.html'), /resource-remove/);
+  assert.match(read('public/css/style.css'), /\.resource-remove/);
   assert.match(read('public/css/style.css'), /scroll-margin-top:\s*96px/);
   assert.match(read('public/index.html'), /style\.css\?v=20260823-2/);
 });

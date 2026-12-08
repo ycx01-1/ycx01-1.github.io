@@ -1,0 +1,43 @@
+name: Delete Resource
+
+on:
+  workflow_dispatch:
+    inputs:
+      resource_id:
+        description: '要删除的资料标识：catalog.json 里的 file 路径、外链或标题'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Delete resource
+        env:
+          RESOURCE_ID: ${{ inputs.resource_id }}
+        run: node tools/delete-resource.js "$RESOURCE_ID"
+
+      - name: Commit and push
+        env:
+          RESOURCE_ID: ${{ inputs.resource_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "没有检测到改动"
+          else
+            git commit -m "chore: 删除资料 $RESOURCE_ID"
+            git push
+          fi
