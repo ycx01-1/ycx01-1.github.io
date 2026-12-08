@@ -85,10 +85,11 @@ themes/tech-dark/
 
 ### 方式一：GitHub 网页一键删除（推荐）
 
-1. 打开资料库页面 https://ycx01-1.github.io/resources/ ，点击目标卡片上的「删除」按钮。它会复制该资料的**标识**（本站文件是 `/downloads/...` 路径，外部链接是完整 URL，也可以直接用标题），并提示你下一步。
-2. 打开仓库的 Actions 页面：https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/delete-resource.yml
-3. 点击右侧 **Run workflow**，在输入框里粘贴刚才复制的标识，再点 **Run workflow**。
-4. 工作流会自动删除文件、更新 `catalog.json`、提交推送，并触发站点重新发布。
+1. 打开资料库页面 https://ycx01-1.github.io/resources/ ，点击目标卡片上的「移除」按钮。它会自动复制该资料的**标识**（本站文件是 `/downloads/...` 路径，外部链接是完整 URL，也可以直接用标题），并直接打开 GitHub 删除页面。
+2. 在打开的页面上点击 **Run workflow**，在输入框里粘贴刚才复制的标识，再点 **Run workflow**。
+3. 工作流会自动删除文件、更新 `catalog.json`、提交推送，并触发站点重新发布。
+
+> GitHub 目前不支持通过链接预填 workflow 参数，所以还差最后一步粘贴；但页面跳转和复制都是自动完成的。
 
 ### 方式二：本地命令行删除
 

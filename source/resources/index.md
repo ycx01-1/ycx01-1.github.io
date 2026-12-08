@@ -77,7 +77,8 @@ layout: page
         '<div class="resource-card-footer">' +
           '<span class="resource-size">' + escapeHtml(item.size || '') + '</span>' +
           '<span class="resource-actions">' +
-            '<button type="button" class="resource-remove" data-id="' + escapeHtml(item.file || item.url || item.title) + '" title="复制资料标识，用于删除">删除</button>' +
+            '<button type="button" class="resource-remove" data-id="' + escapeHtml(item.file || item.url || item.title) + '" title="打开 GitHub 删除页面并复制资料标识">移除</button>' +
+            '<span class="resource-action-divider"></span>' +
             '<a class="resource-download" href="' + escapeHtml(url) + '"' +
               (external
                 ? ' target="_blank" rel="noopener"'
@@ -117,18 +118,22 @@ layout: page
     var button = event.target.closest('.resource-remove');
     if (!button) return;
     var id = button.getAttribute('data-id');
-    var tip = '已复制资料标识。请到 GitHub 仓库 → Actions → Delete Resource 粘贴并运行，即可删除该资料并自动重新发布。';
-    function reset() { button.textContent = '删除'; }
+    var workflowUrl = 'https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/delete-resource.yml';
+    var tip = '资料标识已复制，并已为你打开 GitHub 删除页面。粘贴到输入框后点 Run workflow 即可删除该资料。';
+    function reset() { button.textContent = '移除'; }
+    function copyFallback() {
+      window.prompt('请复制下面的标识，粘贴到 GitHub 页面的输入框：', id);
+    }
+    // 必须同步打开，否则浏览器会拦截弹窗
+    window.open(workflowUrl, '_blank', 'noopener');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(id).then(function () {
         button.textContent = '已复制 ✓';
         window.alert(tip + '\n\n' + id);
         setTimeout(reset, 2000);
-      }).catch(function () {
-        window.prompt('复制下面的资料标识，到 GitHub Actions → Delete Resource 粘贴运行：', id);
-      });
+      }).catch(copyFallback);
     } else {
-      window.prompt('复制下面的资料标识，到 GitHub Actions → Delete Resource 粘贴运行：', id);
+      copyFallback();
     }
   });
 

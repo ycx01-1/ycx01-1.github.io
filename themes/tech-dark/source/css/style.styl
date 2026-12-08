@@ -584,9 +584,9 @@ a
 .resource-card
   display flex
   flex-direction column
-  gap 10px
-  min-height 164px
-  padding 20px
+  gap 12px
+  min-height 168px
+  padding 22px
   border 1px solid var(--line)
   background var(--surface)
   transition border-color .2s ease, transform .2s ease
@@ -628,8 +628,10 @@ a
   display flex
   align-items center
   justify-content space-between
-  gap 12px
+  flex-wrap wrap
+  gap 10px 16px
   margin-top auto
+  padding-top 4px
 .resource-size
   color var(--muted)
   font-size 11px
@@ -641,19 +643,25 @@ a
 .resource-actions
   display flex
   align-items center
-  gap 12px
+  gap 14px
+  margin-left auto
+.resource-action-divider
+  width 1px
+  height 13px
+  background var(--line)
 .resource-remove
-  padding 4px 8px
-  border 1px solid var(--line)
-  border-radius 4px
+  padding 3px 0
+  border 0
+  border-bottom 1px dashed transparent
   background transparent
   color var(--muted)
   font-family 'IBM Plex Mono', monospace
-  font-size 10px
+  font-size 11px
   cursor pointer
+  transition color .2s ease, border-color .2s ease
   &:hover
-    border-color var(--accent)
-    color var(--accent)
+    color #ff7b72
+    border-bottom-color #ff7b72
 .resource-empty
   grid-column 1 / -1
   padding 30px
