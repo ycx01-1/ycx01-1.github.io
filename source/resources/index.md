@@ -119,25 +119,11 @@ layout: page
     if (!button) return;
     var id = button.getAttribute('data-id');
     var workflowUrl = 'https://github.com/ycx01-1/ycx01-1.github.io/actions/workflows/delete-resource.yml';
-    var tip = '标识已复制，已打开 GitHub 页面。\n\n注意：要点页面右侧的「Run workflow」按钮，在弹出的表单里粘贴——不是页面顶部那个搜索框！';
-    function reset() { button.textContent = '移除'; }
-    function copyFallback() {
-      window.prompt('请手动复制下面的标识，到 GitHub 页面点右侧「Run workflow」后粘贴：', id);
-    }
-    // 先在用户手势内发起复制，再打开新页面，避免页面失焦导致复制被浏览器拒绝
-    var copyPromise = (navigator.clipboard && navigator.clipboard.writeText)
-      ? navigator.clipboard.writeText(id)
-      : null;
+    // 同步弹窗直接显示并预填正确的资料标识，用户肉眼可见、手动复制。
+    // 不再依赖 clipboard.writeText + 跳转：失焦会导致异步复制被拒、剪贴板残留旧内容。
+    var tip = '请复制下面输入框里的资料标识（已填好当前这条资料，手动全选复制即可），然后点「确定」打开 GitHub 删除页面。\n\n在 GitHub 页面点右侧「Run workflow」，把标识粘到弹出的表单里，再点一次 Run workflow。注意不是页面顶部的搜索框。';
+    window.prompt(tip, id);
     window.open(workflowUrl, '_blank', 'noopener');
-    if (copyPromise) {
-      copyPromise.then(function () {
-        button.textContent = '已复制 ✓';
-        window.alert(tip + '\n\n' + id);
-        setTimeout(reset, 2000);
-      }).catch(copyFallback);
-    } else {
-      copyFallback();
-    }
   });
 
   // 加时间戳 + no-store，绕过浏览器与 CDN 缓存，部署后刷新即可看到最新目录
