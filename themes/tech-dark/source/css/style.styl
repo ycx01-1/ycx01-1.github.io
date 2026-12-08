@@ -538,6 +538,117 @@ a
     font-size 11px
   span
     color var(--muted)
+.resource-toolbar
+  display flex
+  flex-wrap wrap
+  align-items center
+  gap 12px
+  margin 26px 0 0
+  input
+    flex 1
+    min-width 220px
+    padding 12px 14px
+    border 1px solid var(--line)
+    background var(--surface)
+    color var(--text)
+    font: inherit
+    outline 0
+    &::placeholder
+      color var(--muted)
+    &:focus
+      border-color var(--accent)
+.resource-filters
+  display flex
+  flex-wrap wrap
+  gap 8px
+.resource-filter
+  padding 7px 11px
+  border 1px solid var(--line)
+  border-radius 5px
+  background transparent
+  color var(--muted)
+  font-family 'IBM Plex Mono', monospace
+  font-size 11px
+  cursor pointer
+  &:hover
+    border-color var(--accent)
+    color var(--accent)
+  &.is-active
+    border-color var(--accent)
+    color var(--accent)
+.resource-grid
+  display grid
+  grid-template-columns repeat(2, minmax(0, 1fr))
+  gap 14px
+  margin-top 22px
+.resource-card
+  display flex
+  flex-direction column
+  gap 10px
+  min-height 164px
+  padding 20px
+  border 1px solid var(--line)
+  background var(--surface)
+  transition border-color .2s ease, transform .2s ease
+  &:hover
+    border-color var(--accent)
+    transform translateY(-2px)
+.resource-card-top
+  display flex
+  align-items center
+  justify-content space-between
+  gap 12px
+.resource-category, .resource-date, .resource-size, .resource-tag
+  font-family 'IBM Plex Mono', monospace
+.resource-category
+  color var(--accent)
+  font-size 11px
+.resource-date
+  color var(--muted)
+  font-size 11px
+.resource-card h3
+  margin 0
+  font-size 18px
+  line-height 1.35
+.resource-desc
+  margin 0
+  color var(--muted)
+  font-size 14px
+  line-height 1.6
+.resource-tags
+  display flex
+  flex-wrap wrap
+  gap 6px
+.resource-tag
+  padding 3px 7px
+  border 1px solid var(--line)
+  color var(--muted)
+  font-size 10px
+.resource-card-footer
+  display flex
+  align-items center
+  justify-content space-between
+  gap 12px
+  margin-top auto
+.resource-size
+  color var(--muted)
+  font-size 11px
+.resource-download
+  color var(--accent)
+  font-family 'IBM Plex Mono', monospace
+  font-size 12px
+  white-space nowrap
+.resource-empty
+  grid-column 1 / -1
+  padding 30px
+  border 1px dashed var(--line)
+  color var(--muted)
+.resource-note
+  margin-top 36px
+  padding-top 18px
+  border-top 1px solid var(--line)
+  color var(--muted)
+  font-size 13px
 @media (max-width: 800px)
   .container
     width calc(100% - 32px)
@@ -572,6 +683,10 @@ a
     gap 12px
   .taxonomy-grid
     grid-template-columns 1fr
+  .resource-grid
+    grid-template-columns 1fr
+  .resource-toolbar input
+    min-width 100%
   .article-content
     table
       display block
