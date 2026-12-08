@@ -26,18 +26,5 @@
       "复习",
       "课程资料"
     ]
-  },
-  {
-    "title": "练手资料：删除我试试",
-    "description": "专门用来练习删除功能的测试文件。点这张卡片的「移除」按钮，走一遍删除流程把它删掉，不会影响你的真实资料。",
-    "category": "练手",
-    "file": "/downloads/docs/practice-delete-me.txt",
-    "downloadName": "练手资料.txt",
-    "size": "约 1 KB",
-    "updated": "2026-12-08",
-    "tags": [
-      "练手",
-      "测试"
-    ]
   }
 ]
