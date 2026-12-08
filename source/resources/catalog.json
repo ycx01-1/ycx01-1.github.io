@@ -7,7 +7,11 @@
     "downloadName": "java练习123_纯答案版(连续排版).docx",
     "size": "44 KB",
     "updated": "2026-12-08",
-    "tags": ["Java", "编程", "答案"]
+    "tags": [
+      "Java",
+      "编程",
+      "答案"
+    ]
   },
   {
     "title": "科成电工 24-26 年 复习资料",
@@ -17,7 +21,11 @@
     "downloadName": "科成电工 24-26 年 复习资料.zip",
     "size": "46 MB",
     "updated": "2026-12-08",
-    "tags": ["电工", "复习", "课程资料"]
+    "tags": [
+      "电工",
+      "复习",
+      "课程资料"
+    ]
   },
   {
     "title": "示例资料：资料库使用说明",
@@ -26,7 +34,10 @@
     "file": "/downloads/docs/example-note.txt",
     "size": "约 1 KB",
     "updated": "2026-12-08",
-    "tags": ["示例", "说明"]
+    "tags": [
+      "示例",
+      "说明"
+    ]
   },
   {
     "title": "Hexo 官方文档",
@@ -35,15 +46,9 @@
     "url": "https://hexo.io/zh-cn/docs/",
     "size": "外部站点",
     "updated": "2026-12-08",
-    "tags": ["Hexo", "文档"]
-  },
-  {
-    "title": "博客源码仓库",
-    "description": "本站的 Hexo 源码、主题与部署工作流都在这个公开仓库里。",
-    "category": "外部链接",
-    "url": "https://github.com/ycx01-1/ycx01-1.github.io",
-    "size": "GitHub",
-    "updated": "2026-12-08",
-    "tags": ["GitHub", "源码"]
+    "tags": [
+      "Hexo",
+      "文档"
+    ]
   }
 ]
