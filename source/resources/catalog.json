@@ -26,29 +26,5 @@
       "复习",
       "课程资料"
     ]
-  },
-  {
-    "title": "示例资料：资料库使用说明",
-    "description": "一份可以直接下载的示例文本，里面写了新增资料的完整流程。熟悉之后把这条删掉即可。",
-    "category": "使用说明",
-    "file": "/downloads/docs/example-note.txt",
-    "size": "约 1 KB",
-    "updated": "2026-12-08",
-    "tags": [
-      "示例",
-      "说明"
-    ]
-  },
-  {
-    "title": "Hexo 官方文档",
-    "description": "Hexo 的配置、主题与命令参考，写新文章或调整站点时经常用到。",
-    "category": "外部链接",
-    "url": "https://hexo.io/zh-cn/docs/",
-    "size": "外部站点",
-    "updated": "2026-12-08",
-    "tags": [
-      "Hexo",
-      "文档"
-    ]
   }
 ]
