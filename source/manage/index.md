@@ -11,17 +11,19 @@ layout: page
     <label for="admin-token">GitHub 令牌</label>
     <input id="admin-token" type="password" placeholder="粘贴你的 GitHub Personal Access Token" autocomplete="off">
     <button type="button" id="admin-token-save" class="admin-btn">保存令牌</button>
+    <button type="button" id="admin-token-test" class="admin-btn admin-btn-ghost">测试令牌</button>
   </div>
   <p id="admin-token-status" class="admin-status"></p>
-  <details class="admin-help">
-    <summary>怎么获取令牌？需要什么权限？</summary>
+  <details class="admin-help" open>
+    <summary>怎么获取令牌？需要什么权限？（403 看第 4 步）</summary>
     <ol>
       <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 令牌创建页</a>，用你的账号登录。</li>
       <li>Token name 随便填（如 <code>blog-resource-manager</code>），Expiration 建议 90 days。</li>
       <li>Resource owner 选 <code>ycx01-1</code>；Repository access 选 <em>Only select repositories</em>，勾选 <code>ycx01-1.github.io</code>。</li>
-      <li>Permissions → Repository permissions 里，把 <strong>Actions</strong> 设为 <strong>Read and write</strong>，<strong>Contents</strong> 设为 <strong>Read and write</strong>。</li>
-      <li>点 Generate token，复制生成的 <code>github_pat_...</code>，粘贴到上面的输入框并保存。</li>
+      <li>Permissions → Repository permissions 里，点 <strong>Add permission</strong> 添加 <strong>Actions</strong>，然后<strong class="admin-em">务必把它右边的下拉框从默认的 Read-only 改成 Read and write</strong> —— 加权限后默认就是只读，这一步最容易漏，漏了就会报 403。同样把 <strong>Contents</strong> 设为 <strong>Read and write</strong>。</li>
+      <li>点 Generate token，复制生成的 <code>github_pat_...</code>，粘贴到上面的输入框并保存，再点一次「测试令牌」确认。</li>
     </ol>
+    <p>如果之前生成的令牌没改对权限：回到 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">令牌列表</a> 找到它，把 Actions 改成 Read and write 即可 — <strong>令牌值不变，不用重新生成</strong>。</p>
     <p>令牌只用于调用 GitHub 官方接口触发删除工作流。随时可以点下面的按钮清除本机令牌。</p>
   </details>
   <button type="button" id="admin-token-clear" class="admin-btn admin-btn-ghost">清除本机令牌</button>
@@ -57,6 +59,7 @@ layout: page
   var tokenInput = document.getElementById('admin-token');
   var tokenStatus = document.getElementById('admin-token-status');
   var tokenSave = document.getElementById('admin-token-save');
+  var tokenTest = document.getElementById('admin-token-test');
   var tokenClear = document.getElementById('admin-token-clear');
   var search = document.getElementById('admin-search');
   var count = document.getElementById('admin-count');
@@ -116,6 +119,51 @@ layout: page
     tokenInput.value = '';
     tokenStatus.textContent = '本机令牌已清除。';
     tokenStatus.className = 'admin-status';
+  });
+
+  function apiHeaders(key) {
+    return {
+      'Authorization': 'Bearer ' + key,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+
+  tokenTest.addEventListener('click', function () {
+    var key = tokenInput.value.trim() || token();
+    if (!key) {
+      tokenStatus.textContent = '请先粘贴令牌。';
+      tokenStatus.className = 'admin-status is-error';
+      return;
+    }
+    tokenTest.disabled = true;
+    tokenStatus.textContent = '正在检查令牌…';
+    tokenStatus.className = 'admin-status';
+
+    fetch('https://api.github.com/user', { headers: apiHeaders(key), cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('令牌无效或已过期（HTTP ' + response.status + '）。请重新生成。');
+        return response.json();
+      })
+      .then(function (user) {
+        return fetch('https://api.github.com/repos/ycx01-1/ycx01-1.github.io', { headers: apiHeaders(key), cache: 'no-store' })
+          .then(function (response) {
+            if (response.status === 404) throw new Error('令牌没有授权到 ycx01-1.github.io 这个仓库。请检查 Repository access。');
+            if (!response.ok) throw new Error('无法访问仓库（HTTP ' + response.status + '）。');
+            return user;
+          });
+      })
+      .then(function (user) {
+        tokenStatus.textContent = '身份有效（' + user.login + '），仓库可访问。权限是否足够以下次删除为准：若仍报 403，说明 Actions 权限还是 Read-only，去令牌设置页改成 Read and write 即可，令牌值不用变。';
+        tokenStatus.className = 'admin-status is-ok';
+      })
+      .catch(function (error) {
+        tokenStatus.textContent = error.message;
+        tokenStatus.className = 'admin-status is-error';
+      })
+      .finally(function () {
+        tokenTest.disabled = false;
+      });
   });
 
   function render() {
@@ -214,7 +262,8 @@ layout: page
       }
     }).catch(function (error) {
       hideConfirm();
-      say('提交失败：' + error.message + '（检查令牌权限：Actions 读写、Contents 读写）', true);
+      var extra = '。若提示 403：令牌里 Actions 权限还是默认的 Read-only，去令牌设置页改成 Read and write 即可（令牌值不变、不用重新生成），然后直接重试。';
+      say('提交失败：' + error.message + extra, true);
     }).finally(function () {
       okButton.disabled = false;
       okButton.textContent = '确认删除';
