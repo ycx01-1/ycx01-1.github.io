@@ -26,5 +26,18 @@
       "复习",
       "课程资料"
     ]
+  },
+  {
+    "title": "练手资料 4：权限配置后重试",
+    "description": "专门用来测试删除功能的资料，配好令牌权限后删掉它即可。",
+    "category": "测试",
+    "file": "/downloads/docs/practice-delete-me-4.txt",
+    "downloadName": "练手资料4.txt",
+    "size": "1 KB",
+    "updated": "2026-12-09",
+    "tags": [
+      "测试",
+      "练手"
+    ]
   }
 ]
