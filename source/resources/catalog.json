@@ -26,15 +26,5 @@
       "复习",
       "课程资料"
     ]
-  },
-  {
-    "title": "练手资料 3：关键词搜索删除测试",
-    "description": "专门用来练习新的关键词删除流程：输入「练手」即可删除，不用复制粘贴。",
-    "category": "练习",
-    "file": "/downloads/docs/practice-delete-me-3.txt",
-    "downloadName": "练手资料3.txt",
-    "size": "1 KB",
-    "updated": "2026-12-08",
-    "tags": ["练手", "测试", "删除"]
   }
 ]
