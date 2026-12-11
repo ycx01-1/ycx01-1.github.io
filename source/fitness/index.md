@@ -79,3 +79,33 @@ workouts.forEach(function(w,i){
 });
 })();
 </script>
+
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function animate(el) {
+    var text = el.textContent;
+    var match = text.match(/([\d,]+)/);
+    if (!match) return;
+    var target = parseInt(match[1].replace(/,/g, ''), 10);
+    var suffix = text.slice(match.index + match[1].length);
+    var start = null, duration = 1100;
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var cards = document.querySelectorAll('.fit-card b');
+  if (!cards.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { animate(entry.target); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.4 });
+  cards.forEach(function (el) { el.setAttribute('data-count-up', '1'); observer.observe(el); });
+})();
+</script>

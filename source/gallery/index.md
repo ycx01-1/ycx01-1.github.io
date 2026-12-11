@@ -12,6 +12,7 @@ layout: page
 <style>
 #footprint-map{height:420px;border-radius:10px;margin:1.2rem 0 1.6rem;z-index:0}
 .fp-dot{width:16px;height:16px;border-radius:50%;background:#4cc9f0;border:3px solid #06222e;box-shadow:0 0 0 5px rgba(76,201,240,.3)}
+.fp-dot{position:relative}.fp-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(76,201,240,.7);animation:fp-pulse 2s ease-out infinite}@keyframes fp-pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.1);opacity:0}}@media (prefers-reduced-motion: reduce){.fp-dot::after{animation:none}}
 .leaflet-popup-content{line-height:1.6}
 .tl-item.tl-flash{outline:2px solid #4cc9f0;outline-offset:6px;border-radius:8px;transition:outline-color .3s}
 </style>
