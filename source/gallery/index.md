@@ -81,6 +81,16 @@ layout: page
 <p class="tl-note">去西安找朋友玩，在钟楼那。</p>
 </div>
 
+<div class="tl-item" data-year="2026" data-text="2026 3月 成都动物园 鹦鹉 老虎 犀牛 动物">
+<div class="tl-date">2026 年 3 月</div>
+<div class="tl-photos">
+<a href="/images/gallery-2026-03-zoo-parrot.svg"><img src="/images/gallery-2026-03-zoo-parrot.svg" alt="成都动物园的鹦鹉" loading="lazy"></a>
+<a href="/images/gallery-2026-03-zoo-tiger.svg"><img src="/images/gallery-2026-03-zoo-tiger.svg" alt="成都动物园的老虎" loading="lazy"></a>
+<a href="/images/gallery-2026-03-zoo-rhino.svg"><img src="/images/gallery-2026-03-zoo-rhino.svg" alt="成都动物园的犀牛" loading="lazy"></a>
+</div>
+<p class="tl-note">成都动物园。</p>
+</div>
+
 <div class="tl-item" data-year="2025" data-text="2025 11月 健身 自拍 日常">
 <div class="tl-date">2025 年 11 月</div>
 <div class="tl-photos"><a href="/images/gallery-2025-11-gym-selfie.svg"><img src="/images/gallery-2025-11-gym-selfie.svg" alt="健身完后的自拍" loading="lazy"></a></div>
@@ -277,6 +287,7 @@ layout: page
 <script>
 (function () {
   var places = [
+    { name: '成都动物园', lat: 30.71, lng: 104.10, date: '2026 年 3 月', note: '鹦鹉、老虎、犀牛。', keyword: '动物园' },
     { name: '西安 · 钟楼', lat: 34.26, lng: 108.94, date: '2026 年 6 月', note: '去西安找朋友玩，在钟楼那。', keyword: '钟楼' },
     { name: '华山', lat: 34.48, lng: 110.09, date: '2026 年 6 月', note: '和朋友一起爬华山，看日出。', keyword: '华山' },
     { name: '都江堰', lat: 30.994, lng: 103.617, date: '2025 年 10 月', note: '和同学去玩，晚上的江水被灯光照成蓝色。', keyword: '都江堰' },
