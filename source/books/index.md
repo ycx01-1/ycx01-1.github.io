@@ -21,7 +21,8 @@ layout: page
 <div id="bs-detail" hidden><div class="bs-card"><button type="button" id="bs-close" aria-label="关闭">×</button><div id="bs-card-body"></div></div></div>
 </div>
 <style>
-#bookshelf-app{margin:1.2rem 0 2rem}
+#bookshelf-app{margin:1.2rem 0 2rem;-webkit-tap-highlight-color:transparent}
+#bookshelf-app .bs-book,#bookshelf-app button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .bs-stats{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
 .bs-stat{flex:1;min-width:110px;border:1px solid rgba(76,201,240,.25);border-radius:12px;padding:.8rem 1rem;background:rgba(76,201,240,.05)}
 .bs-stat b{display:block;font-size:1.5em;color:#4cc9f0;line-height:1.2}
