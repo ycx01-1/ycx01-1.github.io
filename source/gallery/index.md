@@ -1,5 +1,5 @@
 ---
-title: 相册 · 足迹
+title: 足迹
 date: 2026-12-11 15:21:00
 layout: page
 ---
