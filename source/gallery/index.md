@@ -8,6 +8,30 @@ layout: page
 
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+
+<div class="view-toggle" role="tablist" aria-label="足迹视图切换">
+<button type="button" class="view-toggle-btn active" data-view="map">地图</button>
+<button type="button" class="view-toggle-btn" data-view="sphere">照片球</button>
+</div>
+<div id="photo-sphere" hidden>
+<div id="sphere-stage"><div id="sphere"></div></div>
+<p class="sphere-hint">拖动旋转 · 双指捏合缩放 · 点照片看大图</p>
+</div>
+<style>
+.view-toggle{display:flex;gap:.5rem;margin:1rem 0 .4rem}
+.view-toggle-btn{flex:1;padding:.6rem;border:1px solid rgba(76,201,240,.45);background:transparent;color:inherit;border-radius:.6rem;cursor:pointer;font-size:.98em}
+.view-toggle-btn.active{background:rgba(76,201,240,.16);color:#4cc9f0;border-color:#4cc9f0}
+#photo-sphere{margin:1rem 0 1.6rem}
+#sphere-stage{height:440px;perspective:1100px;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 42%,rgba(76,201,240,.13),rgba(0,0,0,0) 62%);touch-action:none;cursor:grab}
+#sphere-stage:active{cursor:grabbing}
+#sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+#sphere-stage{position:relative}
+.sphere-tile{position:absolute;left:0;top:0;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.45);backface-visibility:hidden;cursor:pointer}
+.sphere-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.sphere-hint{text-align:center;opacity:.65;font-size:.9em;margin-top:.6rem}
+@media (max-width:800px){#sphere-stage{height:380px}.sphere-tile{width:88px;height:88px;margin:-44px 0 0 -44px}}
+</style>
+
 <div id="footprint-map"></div>
 <style>
 #footprint-map{height:420px;border-radius:10px;margin:1.2rem 0 1.6rem;z-index:0}
@@ -290,5 +314,133 @@ layout: page
       }
     }
   });
+})();
+</script>
+
+<script>
+(function () {
+  var toggleBtns = document.querySelectorAll('.view-toggle-btn');
+  var mapEl = document.getElementById('footprint-map');
+  var sphereWrap = document.getElementById('photo-sphere');
+  var stage = document.getElementById('sphere-stage');
+  var sphere = document.getElementById('sphere');
+  if (!toggleBtns.length || !sphere) return;
+  var built = false;
+  var rotX = -12, rotY = 0, scale = 1, velY = 0.18, velX = 0;
+  var dragging = false, lastX = 0, lastY = 0, moved = 0, pinchDist = 0;
+  var pointers = {};
+  function build() {
+    if (built) return;
+    built = true;
+    var links = document.querySelectorAll('.tl-photos a');
+    var photos = [];
+    links.forEach(function (a, i) {
+      var img = a.querySelector('img');
+      if (img) photos.push({ src: img.getAttribute('src'), index: i });
+    });
+    if (!photos.length) return;
+    var count = Math.max(24, photos.length * 3);
+    var radius = Math.min(stage.clientWidth, 440) * 0.36;
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < count; i++) {
+      var y = 1 - (i / (count - 1)) * 2;
+      var r = Math.sqrt(Math.max(0, 1 - y * y));
+      var theta = golden * i;
+      var x = Math.cos(theta) * r, z = Math.sin(theta) * r;
+      var photo = photos[i % photos.length];
+      var tile = document.createElement('div');
+      tile.className = 'sphere-tile';
+      tile.dataset.photoIndex = photo.index;
+      var img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = '';
+      img.loading = 'lazy';
+      tile.appendChild(img);
+      var ry = Math.atan2(x, z) * 180 / Math.PI;
+      var rx = -Math.asin(y) * 180 / Math.PI;
+      tile.style.transform = 'rotateY(' + ry + 'deg) rotateX(' + rx + 'deg) translateZ(' + radius + 'px)';
+      sphere.appendChild(tile);
+    }
+    requestAnimationFrame(tick);
+  }
+  function tick() {
+    if (!sphereWrap.hidden) {
+      if (!dragging) {
+        rotY += velY;
+        rotX += velX;
+        velX *= 0.94;
+        velY += (0.18 - velY) * 0.012;
+        rotX = Math.max(-70, Math.min(70, rotX));
+      }
+      sphere.style.transform = 'scale(' + scale + ') rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+    }
+    requestAnimationFrame(tick);
+  }
+  toggleBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toggleBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var view = btn.getAttribute('data-view');
+      if (view === 'sphere') {
+        mapEl.style.display = 'none';
+        sphereWrap.hidden = false;
+        build();
+      } else {
+        sphereWrap.hidden = true;
+        mapEl.style.display = '';
+        window.dispatchEvent(new Event('resize'));
+      }
+    });
+  });
+  stage.addEventListener('pointerdown', function (e) {
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    dragging = true; moved = 0;
+    lastX = e.clientX; lastY = e.clientY;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!pointers[e.pointerId]) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist) {
+        scale = Math.max(0.55, Math.min(1.9, scale * dist / pinchDist));
+      }
+      pinchDist = dist;
+      moved += 2;
+      return;
+    }
+    if (!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    rotY += dx * 0.32;
+    rotX -= dy * 0.26;
+    rotX = Math.max(-70, Math.min(70, rotX));
+    velY = dx * 0.32;
+    velX = -dy * 0.1;
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  function endPointer(e) {
+    var wasTap = dragging && moved < 8 && Object.keys(pointers).length === 1;
+    delete pointers[e.pointerId];
+    if (Object.keys(pointers).length < 2) pinchDist = 0;
+    if (Object.keys(pointers).length === 0) dragging = false;
+    if (wasTap) {
+      var tile = e.target.closest('.sphere-tile');
+      if (tile) {
+        var links = document.querySelectorAll('.tl-photos a');
+        var link = links[parseInt(tile.dataset.photoIndex, 10)];
+        if (link) link.click();
+      }
+    }
+  }
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    scale = Math.max(0.55, Math.min(1.9, scale * (e.deltaY < 0 ? 1.08 : 0.93)));
+  }, { passive: false });
 })();
 </script>
