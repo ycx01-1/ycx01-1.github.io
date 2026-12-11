@@ -1,5 +1,6 @@
 menu:
   首页: /
+  作品集: /projects/
   归档: /archives/
   分类: /categories/
   标签: /tags/
@@ -12,7 +13,7 @@ avatar: /images/avatar.png
 hero_kicker: BUILD IN PUBLIC
 hero_title: 把想法写下来，
 hero_title_accent: 把代码做出来。
-hero_description: 天行健，君子以自强不息。记录前端工程、工具链和持续学习。
+hero_description: 天行健，君子以自强不息。记录嵌入式、信号处理与持续学习。
 social:
   github: https://github.com/ycx01-1
   email: ''

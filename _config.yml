@@ -5,8 +5,8 @@
 # Site
 title: 米饭的技术博客
 subtitle: 天行健，君子以自强不息
-description: 天行健，君子以自强不息
-keywords: 米饭, 技术博客, 前端开发, 学习记录
+description: 天行健，君子以自强不息。电子信息工程学生，记录嵌入式、信号处理与工具折腾。
+keywords: 米饭, 嵌入式, 信号处理, STM32, 学习记录
 author: 米饭
 language: zh-CN
 timezone: Asia/Shanghai
@@ -103,3 +103,4 @@ theme: tech-dark
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
+
