@@ -42,3 +42,9 @@ categories:
 ![摊开在桌面上的本子和笔](/images/all-in-one-notebook.svg)
 
 当然，我这几天用下来也是写了不少东西，今天写的那篇文章就是我思考后的产出。
+
+---
+
+这一套是我现在用的学习闭环，按顺序读：
+
+**1. All in One 笔记法**（先记下来） → [2. 打爆化学——一通百通](/2026/12/11/mastering-chemistry-study-method/)（把一门课打透） → [3. 温故真的能知新吗？](/2026/12/11/reviewing-to-learn-anew/)（主动重读） → [4. 129 条笔记之后](/2026/12/11/129-notes-life-manual/)（复盘，给道理派活）
