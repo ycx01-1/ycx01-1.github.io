@@ -31,6 +31,9 @@ hexo.extend.generator.register('sitemap', function (locals) {
   locals.pages.toArray().forEach((page) => {
     // Skip the home page (already added) and anything without a clean path.
     if (!page.path || page.path === 'index.html') return;
+    // Keep admin and non-page files out of the sitemap.
+    const excluded = ['manage/', '404.html', 'manifest.json', 'sw.js', 'resources/catalog.json'];
+    if (excluded.some((prefix) => page.path.indexOf(prefix) === 0)) return;
     const path = page.path.replace(/index\.html$/, '');
     entries.push({
       loc: siteUrl + '/' + path.replace(/^\//, ''),
@@ -58,3 +61,4 @@ hexo.extend.generator.register('sitemap', function (locals) {
 
   return { path: 'sitemap.xml', data: xml };
 });
+
