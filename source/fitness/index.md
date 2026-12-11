@@ -14,7 +14,7 @@ layout: page
 .fit-card span{opacity:.7;font-size:.9em}
 .fit-section{margin:1.8rem 0}
 .fit-section h3{margin-bottom:.7rem}
-.fit-pr{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid rgba(128,128,128,.18)}
+.fit-pr{display:flex;align-items:center;gap:.8rem;padding:.45rem 0;border-bottom:1px solid rgba(128,128,128,.18)}.fit-pr>span:first-child{min-width:7.5em}.fit-pr-bar{flex:1;height:.55rem;background:rgba(128,128,128,.18);border-radius:999px;overflow:hidden}.fit-pr-bar i{display:block;height:100%;background:#4cc9f0;border-radius:999px}
 .fit-pr b{color:#4cc9f0}
 .fit-day{margin-bottom:1.2rem}
 .fit-day h4{margin:.4rem 0}
@@ -45,8 +45,10 @@ var html='<div class="fit-stats">'
 +'</div>';
 html+='<div class="fit-section"><h3>每次训练容量</h3><canvas id="fit-chart"></canvas></div>';
 html+='<div class="fit-section"><h3>各动作最大重量</h3>';
+var maxPr=Math.max.apply(null,Object.keys(prs).map(function(k){return prs[k];}));
 Object.keys(prs).sort(function(a,b){return prs[b]-prs[a];}).forEach(function(name){
-  html+='<div class="fit-pr"><span>'+name+'</span><b>'+prs[name]+' kg</b></div>';
+  var pct=Math.round(prs[name]/maxPr*100);
+  html+='<div class="fit-pr"><span>'+name+'</span><span class="fit-pr-bar"><i style="width:'+pct+'%"></i></span><b>'+prs[name]+' kg</b></div>';
 });
 html+='</div><div class="fit-section"><h3>最近训练</h3>';
 workouts.slice().reverse().slice(0,5).forEach(function(w){

@@ -115,7 +115,7 @@ layout: page
 .lb-figure{margin:0;max-width:92vw;text-align:center}
 .lb-img{max-width:92vw;max-height:82vh;border-radius:8px}
 .lb-caption{color:#ddd;margin-top:.8rem;font-size:.95em;line-height:1.6}
-.lb-close,.lb-prev,.lb-next{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.5rem;cursor:pointer;line-height:1}
+.lb-close,.lb-prev,.lb-next{position:absolute;background:rgba(10,20,28,.78);color:#fff;border:1px solid rgba(76,201,240,.65);border-radius:50%;width:2.9rem;height:2.9rem;font-size:1.5rem;cursor:pointer;line-height:1;z-index:2}
 .lb-close{top:1rem;right:1rem}
 .lb-prev{left:1rem;top:50%;transform:translateY(-50%)}
 .lb-next{right:1rem;top:50%;transform:translateY(-50%)}
