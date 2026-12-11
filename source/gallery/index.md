@@ -45,6 +45,7 @@ layout: page
 <input id="gallery-search" type="search" placeholder="搜地点、事情、时间，比如：雪山 / 都江堰 / 2025" autocomplete="off">
 <div class="gallery-chips">
 <button type="button" class="chip active" data-filter="all">全部</button>
+<button type="button" class="chip" data-filter="2026">2026</button>
 <button type="button" class="chip" data-filter="2025">2025</button>
 <button type="button" class="chip" data-filter="高中">高中</button>
 <button type="button" class="chip chip-random" id="gallery-random">随机回忆一张</button>
@@ -54,6 +55,17 @@ layout: page
 </div>
 
 <div class="timeline" id="gallery-timeline">
+
+<div class="tl-item" data-year="2026" data-text="2026 6月 华山 爬山 日出 朋友 旅行 西峰索道">
+<div class="tl-date">2026 年 6 月</div>
+<div class="tl-photos">
+<a href="/images/gallery-2026-06-huashan-1.svg"><img src="/images/gallery-2026-06-huashan-1.svg" alt="华山西峰索道打卡墙前合影" loading="lazy"></a>
+<a href="/images/gallery-2026-06-huashan-2.svg"><img src="/images/gallery-2026-06-huashan-2.svg" alt="华山日出" loading="lazy"></a>
+<a href="/images/gallery-2026-06-huashan-3.svg"><img src="/images/gallery-2026-06-huashan-3.svg" alt="夜晚的华山门" loading="lazy"></a>
+</div>
+<p class="tl-note">2026 年 6 月 20 号去爬华山，和朋友一起，看日出。</p>
+</div>
+
 
 <div class="tl-item" data-year="2025" data-text="2025 11月 健身 自拍 日常">
 <div class="tl-date">2025 年 11 月</div>
@@ -251,6 +263,7 @@ layout: page
 <script>
 (function () {
   var places = [
+    { name: '华山', lat: 34.48, lng: 110.09, date: '2026 年 6 月', note: '和朋友一起爬华山，看日出。', keyword: '华山' },
     { name: '都江堰', lat: 30.994, lng: 103.617, date: '2025 年 10 月', note: '和同学去玩，晚上的江水被灯光照成蓝色。', keyword: '都江堰' },
     { name: '成都 · 中国西部国际博览城', lat: 30.425, lng: 104.068, date: '2025 年 10 月', note: '第一次去漫展，碰到的一群 coser。', keyword: '漫展' },
     { name: '别同古（阿坝）', lat: 30.90, lng: 102.60, date: '2025 年 5 月', note: '第一次爬雪山。萨武神山和翡翠之眼都封山了，最后来了别同古。', keyword: '别同古' },
