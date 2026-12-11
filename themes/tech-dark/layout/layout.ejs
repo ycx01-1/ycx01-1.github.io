@@ -84,6 +84,54 @@ figure.highlight { width: 100%; box-sizing: border-box; margin-left: 0; margin-r
   .code-copy-btn { opacity: 1 !important; }
 }
 </style>
+<style id="photo-3d-tilt">
+.tl-photos { perspective: 900px; }
+.tl-photos a { display: inline-block; position: relative; transform-style: preserve-3d; will-change: transform; border-radius: 10px; }
+.tl-photos a img { display: block; border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,.42), 0 4px 10px rgba(0,0,0,.3); }
+.tl-photos a::after { content: ''; position: absolute; inset: 0; border-radius: 10px; pointer-events: none; opacity: 0; transition: opacity .25s ease; background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,.28), rgba(255,255,255,0) 55%); }
+.tl-photos a.tilting::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .tl-photos a { animation: photo-float 5.5s ease-in-out infinite; }
+  .tl-photos a:nth-child(2) { animation-delay: -1.8s; }
+  .tl-photos a:nth-child(3) { animation-delay: -3.4s; }
+  .tl-photos a.tilting { animation: none; }
+  @keyframes photo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+}
+</style>
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function bind(el) {
+    if (el.dataset.tiltBound) return;
+    el.dataset.tiltBound = '1';
+    var raf = null;
+    function onMove(event) {
+      var rect = el.getBoundingClientRect();
+      var px = (event.clientX - rect.left) / rect.width;
+      var py = (event.clientY - rect.top) / rect.height;
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var rx = (0.5 - py) * 14;
+        var ry = (px - 0.5) * 16;
+        el.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(14px) scale(1.03)';
+        el.style.setProperty('--glare-x', (px * 100) + '%');
+        el.style.setProperty('--glare-y', (py * 100) + '%');
+      });
+    }
+    el.addEventListener('pointerenter', function () {
+      el.classList.add('tilting');
+      el.style.transition = 'transform .18s ease';
+    });
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', function () {
+      el.classList.remove('tilting');
+      el.style.transition = 'transform .45s ease';
+      el.style.transform = '';
+    });
+  }
+  document.querySelectorAll('.tl-photos a').forEach(bind);
+})();
+</script>
 </body>
 </html>
 
