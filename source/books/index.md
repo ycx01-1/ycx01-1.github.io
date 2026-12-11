@@ -13,7 +13,7 @@ layout: page
 <button type="button" class="bs-chip" data-year="2024">2024</button>
 <button type="button" class="bs-chip" data-year="2025">2025</button>
 <button type="button" class="bs-chip" data-year="2026">2026</button>
-<button type="button" id="bs-random">随手抽一本温故</button>
+<input id="bs-book-search" type="search" placeholder="搜书名"><button type="button" id="bs-random">随手抽一本温故</button>
 </div>
 <div id="bs-shelves"></div>
 <div id="bs-heat"></div>
@@ -30,7 +30,8 @@ layout: page
 .bs-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
 .bs-chip,#bs-random{padding:.45rem 1rem;border:1px solid rgba(76,201,240,.4);background:transparent;color:inherit;border-radius:999px;cursor:pointer}
 .bs-chip.active{background:rgba(76,201,240,.16);color:#4cc9f0;border-color:#4cc9f0}
-#bs-random{margin-left:auto;border-color:rgba(240,201,76,.55);color:#f0c94c}
+#bs-random{border-color:rgba(240,201,76,.55);color:#f0c94c}
+#bs-book-search{flex:1;min-width:130px;padding:.45rem .9rem;border-radius:999px;border:1px solid rgba(76,201,240,.35);background:rgba(255,255,255,.04);color:inherit}
 .bs-year{margin:1.6rem 0 .4rem;font-size:1.05em;letter-spacing:.15em;opacity:.85}
 .bs-shelf{display:flex;align-items:flex-end;gap:3px;padding:0 10px;min-height:196px;perspective:1200px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.18));border-radius:8px 8px 0 0;overflow-x:auto;scrollbar-width:thin}
 .bs-board{height:14px;border-radius:3px;background:linear-gradient(180deg,#8a6238,#5c3f22 55%,#3d2812);box-shadow:0 10px 18px rgba(0,0,0,.5);margin-bottom:1.4rem}
@@ -118,11 +119,12 @@ layout: page
     el.addEventListener('click', function () { showDetail(b); });
     return el;
   }
+  var bookFilter = '';
   function render(yearFilter) {
     shelvesEl.innerHTML = '';
     [2026, 2025, 2024, 0].forEach(function (year) {
       if (yearFilter !== 'all' && String(year) !== yearFilter) return;
-      var list = BOOKS.filter(function (b) { return b.y === year; });
+      var list = BOOKS.filter(function (b) { return b.y === year && (!bookFilter || b.t.indexOf(bookFilter) >= 0); });
       if (!list.length) return;
       var title = document.createElement('div');
       title.className = 'bs-year';
@@ -171,6 +173,12 @@ layout: page
   });
   heat.innerHTML = heatHtml;
 
+  var bookSearch = document.getElementById('bs-book-search');
+  if (bookSearch) bookSearch.addEventListener('input', function () {
+    bookFilter = bookSearch.value.trim();
+    var active = document.querySelector('.bs-chip.active');
+    render(active ? active.getAttribute('data-year') : 'all');
+  });
   var noteList = document.getElementById('bs-note-list');
   function renderNotes(filter) {
     noteList.innerHTML = '';
@@ -203,52 +211,3 @@ layout: page
 </script>
 
 
-## 读完（31 本）
-
-### 2024 年
-
-- **《英语极简学习法》** — 11 月读完，2 小时 11 分钟
-- **《21 天逆袭人生》** — 11 月读完，4 小时 28 分钟
-- **《微习惯》** — 11 月读完，3 小时 29 分钟。目标小到不可能失败，才容易坚持。
-- **《放弃减肥，我瘦了 60 斤》** — 11 月读完，4 小时 48 分钟
-- **《时间管理》** — 11 月读完，1 小时 37 分钟
-- **《搜索力》** — 11 月读完，3 小时 33 分钟
-- **《即兴表达》** — 11 月读完，2 小时 38 分钟
-- **《图解易经（白话图解速断版）》** — 12 月读完，3 小时 4 分钟
-- **《多维度思考》** — 12 月读完，3 小时 59 分钟
-- **《好好学习（升级版）》** — 12 月读完，6 小时 24 分钟
-- **《认知突围：做复杂时代的明白人》** — 12 月读完，5 小时 20 分钟
-
-### 2025 年
-
-- **《好起来的从来都不是生活，而是你自己》** — 2 月读完，2 小时 3 分钟
-- **《生活奇奇怪怪，你要可可爱爱》** — 2 月读完，5 小时 43 分钟
-- **《以幽默的方式过一生》** — 2 月读完，8 小时 15 分钟
-- **《假装自己很外向》** — 2 月读完，2 小时 37 分钟
-- **《认知驱动》** — 2 月读完，2 小时 39 分钟
-- **《认知觉醒（青少年学习版）》** — 2 月读完，1 小时 49 分钟
-- **《我在 100 天内自学英文翻转人生》** — 2 月读完，44 分钟
-- **《一日一舍》** — 2 月读完，1 小时 45 分钟
-- **《蔡志忠的 100 个成长智慧》** — 3 月读完，59 分钟
-- **《极简生活：断舍离的艺术（2 版）》** — 3 月读完，22 分钟
-- **《认知觉醒：开启自我改变的原动力》** — 3 月读完，8 小时 8 分钟
-- **《这就是人性：人间生存的醒脑指南》** — 12 月读完，3 小时 3 分钟
-
-### 2026 年
-
-- **《明朝那些事儿（全集）》** — 2 月读完，61 小时 59 分钟
-- **《你越淡，人越顺》** — 2 月读完，45 分钟
-- **《活着》** — 2 月读完，5 小时 6 分钟
-- **《许三观卖血记》** — 2 月读完，5 小时 5 分钟
-- **《文城》** — 2 月读完，9 小时 35 分钟
-- **《半小时讲透第一性原理（轻思维）》** — 6 月读完，33 分钟
-- **《大脑开挂》** — 6 月读完，4 小时 17 分钟
-- **《从“我懂了”到“我做了”》** — 7 月读完，27 分钟
-
-## 其他读过
-
-- **《早起的奇迹》** — 有些话当时听不懂，过段时间再读，突然就懂了。
-
-## 在读
-
-在读的还有很多，不一一列了。读完一本，就往上面加一本。
