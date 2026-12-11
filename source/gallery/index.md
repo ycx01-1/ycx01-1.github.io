@@ -56,6 +56,15 @@ layout: page
 
 <div class="timeline" id="gallery-timeline">
 
+<div class="tl-item" data-year="2026" data-text="2026 8月 电子设计竞赛 电赛 熬夜 室友 小车">
+<div class="tl-date">2026 年 8 月</div>
+<div class="tl-photos">
+<a href="/images/gallery-2026-08-elec-contest-1.svg"><img src="/images/gallery-2026-08-elec-contest-1.svg" alt="电赛期间的桌面和小车" loading="lazy"></a>
+<a href="/images/gallery-2026-08-elec-contest-2.svg"><img src="/images/gallery-2026-08-elec-contest-2.svg" alt="电子设计竞赛封条" loading="lazy"></a>
+</div>
+<p class="tl-note">第一次打电子设计竞赛，熬了好几个夜，只有我和我室友两个人。虽然没得奖，但是也学到了很多。</p>
+</div>
+
 <div class="tl-item" data-year="2026" data-text="2026 6月 华山 爬山 日出 朋友 旅行 西峰索道">
 <div class="tl-date">2026 年 6 月</div>
 <div class="tl-photos">
