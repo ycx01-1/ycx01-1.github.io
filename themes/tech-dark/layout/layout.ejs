@@ -51,6 +51,23 @@
   mo.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<style id="mobile-article-fix">
+.article-content img { max-width: 100%; height: auto; }
+.article-content { overflow-wrap: break-word; }
+.article-content code { overflow-wrap: anywhere; }
+figure.highlight { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+figure.highlight table { display: table; width: auto; margin: 0; border: 0; }
+figure.highlight td { min-width: 0; padding: 0; border: 0; }
+figure.highlight pre { margin: 0; }
+.site-shell { overflow-x: clip; }
+@media (max-width: 800px) {
+  .article-content table { font-size: .88em; }
+  .article-content th, .article-content td { min-width: 96px; padding: 9px 11px; }
+  figure.highlight td { min-width: 0; padding: 0; }
+  .article-content pre { padding: 14px; font-size: .85em; }
+  .article-header h1 { font-size: 1.65em; line-height: 1.35; }
+}
+</style>
 </body>
 </html>
 
