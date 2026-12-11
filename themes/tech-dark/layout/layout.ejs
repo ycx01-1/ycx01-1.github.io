@@ -68,6 +68,15 @@ figure.highlight pre { margin: 0; }
   .article-header h1 { font-size: 1.65em; line-height: 1.35; }
 }
 </style>
+<style id="article-width-fix">
+.article-layout, .content-grid { grid-template-columns: minmax(0, 760px) minmax(0, 1fr); }
+.article-main, .posts-column, .sidebar { min-width: 0; }
+.article-header h1 { overflow-wrap: break-word; }
+@media (max-width: 800px) {
+  .article-layout, .content-grid { grid-template-columns: minmax(0, 1fr); }
+  .article-main, .article-content, .article-header { max-width: 100%; min-width: 0; }
+}
+</style>
 </body>
 </html>
 
