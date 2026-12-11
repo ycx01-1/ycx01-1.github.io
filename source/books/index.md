@@ -6,6 +6,7 @@ layout: page
 
 读过的书，想到就往里加。按读完的时间先后排，方便以后温故。
 
+{% raw %}
 <div id="bookshelf-app">
 <div class="bs-stats" id="bs-stats"></div>
 <div class="bs-controls">
@@ -209,5 +210,6 @@ layout: page
   render('all');
 })();
 </script>
+{% endraw %}
 
 
