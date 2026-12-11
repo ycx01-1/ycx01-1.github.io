@@ -3,7 +3,6 @@ menu:
   作品集: /projects/
   现在: /now/
   相册: /gallery/
-  足迹: /footprints/
   书单: /books/
   健身: /fitness/
   归档: /archives/
@@ -24,4 +23,5 @@ hero_description: 天行健，君子以自强不息。记录嵌入式、信号�
 social:
   github: https://github.com/ycx01-1
   email: 2077114256@qq.com
+
 
