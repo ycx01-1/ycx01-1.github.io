@@ -15,21 +15,20 @@ layout: page
 </div>
 <div id="photo-sphere" hidden>
 <div id="sphere-stage"><div id="sphere"></div></div>
-<p class="sphere-hint">拖动旋转 · 双指捏合缩放 · 点照片看大图</p>
+<p class="sphere-hint">拖动旋转 · 双指捏合缩放 · 点照片放大，再点看大图</p>
 </div>
 <style>
 .view-toggle{display:flex;gap:.5rem;margin:1rem 0 .4rem}
 .view-toggle-btn{flex:1;padding:.6rem;border:1px solid rgba(76,201,240,.45);background:transparent;color:inherit;border-radius:.6rem;cursor:pointer;font-size:.98em}
 .view-toggle-btn.active{background:rgba(76,201,240,.16);color:#4cc9f0;border-color:#4cc9f0}
 #photo-sphere{margin:1rem 0 1.6rem}
-#sphere-stage{height:440px;perspective:1100px;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 42%,rgba(76,201,240,.13),rgba(0,0,0,0) 62%);touch-action:none;cursor:grab}
+#sphere-stage{height:460px;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 42%,rgba(76,201,240,.14),rgba(0,0,0,0) 65%);touch-action:none;cursor:grab;position:relative}
 #sphere-stage:active{cursor:grabbing}
-#sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-#sphere-stage{position:relative}
-.sphere-tile{position:absolute;left:0;top:0;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.45);backface-visibility:hidden;cursor:pointer}
+#sphere{position:absolute;inset:0}
+.sphere-tile{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5);cursor:pointer;will-change:transform,opacity}
 .sphere-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .sphere-hint{text-align:center;opacity:.65;font-size:.9em;margin-top:.6rem}
-@media (max-width:800px){#sphere-stage{height:380px}.sphere-tile{width:88px;height:88px;margin:-44px 0 0 -44px}}
+@media (max-width:800px){#sphere-stage{height:400px}.sphere-tile{width:84px;height:84px;margin:-42px 0 0 -42px}}
 </style>
 
 <div id="footprint-map"></div>
@@ -354,28 +353,26 @@ layout: page
   var stage = document.getElementById('sphere-stage');
   var sphere = document.getElementById('sphere');
   if (!toggleBtns.length || !sphere) return;
-  var built = false;
-  var rotX = -12, rotY = 0, scale = 1, velY = 0.18, velX = 0;
+  var built = false, tiles = [], photos = [];
+  var rotX = -0.22, rotY = 0, targetRotX = -0.22, targetRotY = 0;
+  var velY = 0, velX = 0, zoom = 1, targetZoom = 1;
   var dragging = false, lastX = 0, lastY = 0, moved = 0, pinchDist = 0;
-  var pointers = {};
+  var pointers = {}, focused = null, idleTime = 0;
   function build() {
     if (built) return;
     built = true;
     var links = document.querySelectorAll('.tl-photos a');
-    var photos = [];
     links.forEach(function (a, i) {
       var img = a.querySelector('img');
       if (img) photos.push({ src: img.getAttribute('src'), index: i });
     });
     if (!photos.length) return;
-    var count = Math.max(24, photos.length * 3);
-    var radius = Math.min(stage.clientWidth, 440) * 0.36;
+    var count = Math.max(28, photos.length * 2);
     var golden = Math.PI * (3 - Math.sqrt(5));
     for (var i = 0; i < count; i++) {
       var y = 1 - (i / (count - 1)) * 2;
       var r = Math.sqrt(Math.max(0, 1 - y * y));
       var theta = golden * i;
-      var x = Math.cos(theta) * r, z = Math.sin(theta) * r;
       var photo = photos[i % photos.length];
       var tile = document.createElement('div');
       tile.className = 'sphere-tile';
@@ -384,24 +381,69 @@ layout: page
       img.src = photo.src;
       img.alt = '';
       img.loading = 'lazy';
+      img.draggable = false;
       tile.appendChild(img);
-      var ry = Math.atan2(x, z) * 180 / Math.PI;
-      var rx = -Math.asin(y) * 180 / Math.PI;
-      tile.style.transform = 'rotateY(' + ry + 'deg) rotateX(' + rx + 'deg) translateZ(' + radius + 'px)';
       sphere.appendChild(tile);
+      tiles.push({
+        el: tile,
+        x: Math.cos(theta) * r,
+        y: y,
+        z: Math.sin(theta) * r,
+        photoIndex: photo.index,
+        focusAmt: 0
+      });
     }
     requestAnimationFrame(tick);
   }
   function tick() {
-    if (!sphereWrap.hidden) {
-      if (!dragging) {
-        rotY += velY;
-        rotX += velX;
-        velX *= 0.94;
-        velY += (0.18 - velY) * 0.012;
-        rotX = Math.max(-70, Math.min(70, rotX));
+    if (!sphereWrap.hidden && tiles.length) {
+      idleTime += 1;
+      if (!dragging && !focused) {
+        if (Math.abs(velY) > 0.0004 || Math.abs(velX) > 0.0004) {
+          targetRotY += velY;
+          targetRotX += velX;
+          velY *= 0.94;
+          velX *= 0.94;
+        } else {
+          targetRotY += 0.0022;
+          targetRotX += (-0.22 + Math.sin(idleTime * 0.004) * 0.08 - targetRotX) * 0.01;
+        }
       }
-      sphere.style.transform = 'scale(' + scale + ') rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+      targetRotX = Math.max(-1.15, Math.min(1.15, targetRotX));
+      rotY += (targetRotY - rotY) * 0.16;
+      rotX += (targetRotX - rotX) * 0.16;
+      zoom += (targetZoom - zoom) * 0.14;
+      var radius = Math.min(stage.clientWidth, 460) * 0.34 * zoom;
+      var cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
+      var sinY = Math.sin(rotY), cosY = Math.cos(rotY);
+      var sinX = Math.sin(rotX), cosX = Math.cos(rotX);
+      tiles.forEach(function (t) {
+        var x1 = t.x * cosY + t.z * sinY;
+        var z1 = -t.x * sinY + t.z * cosY;
+        var y2 = t.y * cosX - z1 * sinX;
+        var z2 = t.y * sinX + z1 * cosX;
+        var depth = (z2 + 1) / 2;
+        var scale = 0.42 + depth * 0.78;
+        var opacity = 0.16 + depth * 0.84;
+        var px = cx + x1 * radius;
+        var py = cy + y2 * radius * 0.92;
+        var target = (focused === t) ? 1 : 0;
+        t.focusAmt += (target - t.focusAmt) * 0.14;
+        if (t.focusAmt > 0.003) {
+          var f = t.focusAmt;
+          px = px + (cx - px) * f;
+          py = py + (cy - py) * f;
+          scale = scale + (2.6 - scale) * f;
+          opacity = opacity + (1 - opacity) * f;
+        } else if (focused) {
+          opacity *= 0.35;
+        }
+        t.el.style.transform = 'translate(' + (px - cx) + 'px,' + (py - cy) + 'px) scale(' + scale.toFixed(3) + ')';
+        t.el.style.opacity = opacity.toFixed(3);
+        t.el.style.zIndex = focused === t ? 999 : Math.round(depth * 100);
+        t.el.style.filter = depth < 0.35 && !focused ? 'blur(1.2px)' : 'none';
+        t.depth = depth;
+      });
     }
     requestAnimationFrame(tick);
   }
@@ -409,13 +451,13 @@ layout: page
     btn.addEventListener('click', function () {
       toggleBtns.forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
-      var view = btn.getAttribute('data-view');
-      if (view === 'sphere') {
+      if (btn.getAttribute('data-view') === 'sphere') {
         mapEl.style.display = 'none';
         sphereWrap.hidden = false;
         build();
       } else {
         sphereWrap.hidden = true;
+        focused = null;
         mapEl.style.display = '';
         window.dispatchEvent(new Event('resize'));
       }
@@ -425,7 +467,8 @@ layout: page
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     dragging = true; moved = 0;
     lastX = e.clientX; lastY = e.clientY;
-    stage.setPointerCapture(e.pointerId);
+    velY = 0; velX = 0;
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
   });
   stage.addEventListener('pointermove', function (e) {
     if (!pointers[e.pointerId]) return;
@@ -434,21 +477,19 @@ layout: page
     if (ids.length === 2) {
       var a = pointers[ids[0]], b = pointers[ids[1]];
       var dist = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinchDist) {
-        scale = Math.max(0.55, Math.min(1.9, scale * dist / pinchDist));
-      }
+      if (pinchDist) targetZoom = Math.max(0.6, Math.min(1.8, targetZoom * dist / pinchDist));
       pinchDist = dist;
-      moved += 2;
+      moved += 4;
       return;
     }
     if (!dragging) return;
     var dx = e.clientX - lastX, dy = e.clientY - lastY;
     moved += Math.abs(dx) + Math.abs(dy);
-    rotY += dx * 0.32;
-    rotX -= dy * 0.26;
-    rotX = Math.max(-70, Math.min(70, rotX));
-    velY = dx * 0.32;
-    velX = -dy * 0.1;
+    if (moved > 6 && focused) focused = null;
+    targetRotY += dx * 0.005;
+    targetRotX += dy * 0.004;
+    velY = dx * 0.005;
+    velX = dy * 0.004;
     lastX = e.clientX; lastY = e.clientY;
   });
   function endPointer(e) {
@@ -456,20 +497,26 @@ layout: page
     delete pointers[e.pointerId];
     if (Object.keys(pointers).length < 2) pinchDist = 0;
     if (Object.keys(pointers).length === 0) dragging = false;
-    if (wasTap) {
-      var tile = e.target.closest('.sphere-tile');
-      if (tile) {
-        var links = document.querySelectorAll('.tl-photos a');
-        var link = links[parseInt(tile.dataset.photoIndex, 10)];
-        if (link) link.click();
-      }
+    if (!wasTap) return;
+    var tileEl = e.target.closest ? e.target.closest('.sphere-tile') : null;
+    if (!tileEl) { focused = null; return; }
+    var tile = null;
+    tiles.forEach(function (t) { if (t.el === tileEl) tile = t; });
+    if (!tile) return;
+    if (focused === tile) {
+      var links = document.querySelectorAll('.tl-photos a');
+      var link = links[tile.photoIndex];
+      focused = null;
+      if (link) link.click();
+    } else {
+      focused = tile;
     }
   }
   stage.addEventListener('pointerup', endPointer);
   stage.addEventListener('pointercancel', endPointer);
   stage.addEventListener('wheel', function (e) {
     e.preventDefault();
-    scale = Math.max(0.55, Math.min(1.9, scale * (e.deltaY < 0 ? 1.08 : 0.93)));
+    targetZoom = Math.max(0.6, Math.min(1.8, targetZoom * (e.deltaY < 0 ? 1.09 : 0.92)));
   }, { passive: false });
 })();
 </script>
