@@ -4,12 +4,14 @@ menu:
   现在: /now/
   相册: /gallery/
   足迹: /footprints/
+  书单: /books/
   归档: /archives/
   分类: /categories/
   标签: /tags/
   资料库: /resources/
   搜索: /search/
   友链: /links/
+  留言板: /guestbook/
   关于: /about/
 site_label: TECH / NOTES
 asset_version: 20260823-2
