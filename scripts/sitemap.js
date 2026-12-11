@@ -33,7 +33,9 @@ hexo.extend.generator.register('sitemap', function (locals) {
     if (!page.path || page.path === 'index.html') return;
     // Keep admin and non-page files out of the sitemap.
     const excluded = ['manage/', '404.html', 'manifest.json', 'sw.js', 'resources/catalog.json'];
-    if (excluded.some((prefix) => page.path.indexOf(prefix) === 0)) return;
+    const cleanPath = page.path.replace(/^\//, '');
+    if (excluded.some((prefix) => cleanPath.indexOf(prefix) === 0)) return;
+    if (cleanPath === '404.html' || cleanPath.indexOf('404/') === 0) return;
     const path = page.path.replace(/index\.html$/, '');
     entries.push({
       loc: siteUrl + '/' + path.replace(/^\//, ''),
