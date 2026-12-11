@@ -22,11 +22,11 @@ layout: page
 .view-toggle-btn{flex:1;padding:.6rem;border:1px solid rgba(76,201,240,.45);background:transparent;color:inherit;border-radius:.6rem;cursor:pointer;font-size:.98em}
 .view-toggle-btn.active{background:rgba(76,201,240,.16);color:#4cc9f0;border-color:#4cc9f0}
 #photo-sphere{margin:1rem 0 1.6rem}
-#sphere-stage{height:460px;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 42%,rgba(76,201,240,.14),rgba(0,0,0,0) 65%);touch-action:none;cursor:grab;position:relative}
+#sphere-stage{height:460px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:12px;background:radial-gradient(circle at 50% 42%,rgba(76,201,240,.14),rgba(0,0,0,0) 65%);touch-action:none;cursor:grab;position:relative}
 #sphere-stage:active{cursor:grabbing}
 #sphere{position:absolute;inset:0}
 .sphere-tile{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5);cursor:pointer;will-change:transform,opacity}
-.sphere-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.sphere-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .sphere-hint{text-align:center;opacity:.65;font-size:.9em;margin-top:.6rem}
 @media (max-width:800px){#sphere-stage{height:400px}.sphere-tile{width:84px;height:84px;margin:-42px 0 0 -42px}}
 </style>
@@ -525,6 +525,8 @@ layout: page
   }
   stage.addEventListener('pointerup', endPointer);
   stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  stage.addEventListener('selectstart', function (e) { e.preventDefault(); });
   stage.addEventListener('wheel', function (e) {
     e.preventDefault();
     targetZoom = Math.max(0.6, Math.min(1.8, targetZoom * (e.deltaY < 0 ? 1.09 : 0.92)));
