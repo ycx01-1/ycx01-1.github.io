@@ -509,7 +509,8 @@ layout: page
     if (Object.keys(pointers).length < 2) pinchDist = 0;
     if (Object.keys(pointers).length === 0) dragging = false;
     if (!wasTap) return;
-    var tileEl = e.target.closest ? e.target.closest('.sphere-tile') : null;
+    var hit = document.elementFromPoint(e.clientX, e.clientY);
+    var tileEl = hit && hit.closest ? hit.closest('.sphere-tile') : null;
     if (!tileEl) { focused = null; return; }
     var tile = null;
     tiles.forEach(function (t) { if (t.el === tileEl) tile = t; });
