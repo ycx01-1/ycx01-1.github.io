@@ -5,5 +5,52 @@
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <div class="site-shell"><%- partial('_partial/header') %><main id="main-content" class="site-main"><%- body %></main><%- partial('_partial/footer') %></div>
   <script src="<%= url_for('/js/theme.js') %>?v=<%= theme.asset_version || '1' %>"></script>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  body { animation: page-fade .45s ease both; }
+  @keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
+  .motion-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+  .motion-ready .reveal.revealed { opacity: 1; transform: none; }
+  .post-card, .archive-row, .tl-item, .fit-card, .fp-item { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .post-card:hover, .fit-card:hover { transform: translateY(-4px); border-color: rgba(76,201,240,.65); box-shadow: 0 10px 28px rgba(0,0,0,.28), 0 0 0 1px rgba(76,201,240,.25); }
+  .archive-row:hover { transform: translateX(4px); }
+  .post-card:active, .archive-row:active, .tl-item:active { transform: scale(.99); }
+  .tl-photos img { transition: transform .35s ease; }
+  .tl-photos a:hover img { transform: scale(1.03); }
+}
+</style>
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var selector = '.post-card, .archive-row, .tl-item, .fit-card, .related-posts li';
+  function watch(el) {
+    if (el.classList.contains('reveal')) return;
+    el.classList.add('reveal');
+    observer.observe(el);
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+  document.documentElement.classList.add('motion-ready');
+  document.querySelectorAll(selector).forEach(watch);
+  // 首页/归档滚动加载追加的新卡片也要有渐入
+  var mo = new MutationObserver(function (mutations) {
+    mutations.forEach(function (m) {
+      m.addedNodes.forEach(function (node) {
+        if (node.nodeType !== 1) return;
+        if (node.matches && node.matches(selector)) watch(node);
+        if (node.querySelectorAll) node.querySelectorAll(selector).forEach(watch);
+      });
+    });
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
+
