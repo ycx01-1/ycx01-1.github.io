@@ -14,7 +14,9 @@ layout: page
 <button type="button" class="view-toggle-btn" data-view="sphere">照片球</button>
 </div>
 <div id="photo-sphere" hidden>
-<div id="sphere-stage"><div id="sphere"></div></div>
+<div id="sphere-stage"><div id="sphere-stars"></div><div id="sphere"></div></div>
+<div id="sphere-caption"></div>
+<div class="sphere-controls"><button type="button" id="sphere-autoplay">自动播放</button><button type="button" id="sphere-scatter">散开成墙</button></div>
 <p class="sphere-hint">拖动旋转 · 双指捏合缩放 · 点照片放大，再点看大图</p>
 </div>
 <style>
@@ -28,6 +30,13 @@ layout: page
 .sphere-tile{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5);cursor:pointer;will-change:transform,opacity}
 .sphere-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .sphere-hint{text-align:center;opacity:.65;font-size:.9em;margin-top:.6rem}
+#sphere-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#sphere-stars i{position:absolute;border-radius:50%;background:#cfefff;opacity:.5;animation:star-drift linear infinite}
+@keyframes star-drift{from{transform:translateY(12px)}to{transform:translateY(-28px)}}
+#sphere-caption{text-align:center;min-height:1.6em;margin-top:.7rem;font-size:1.02em;color:#9fdcff}
+.sphere-controls{display:flex;gap:.5rem;justify-content:center;margin-top:.4rem}
+.sphere-controls button{padding:.5rem 1.1rem;border:1px solid rgba(76,201,240,.45);background:transparent;color:inherit;border-radius:999px;cursor:pointer}
+.sphere-controls button.active{background:rgba(76,201,240,.16);color:#4cc9f0;border-color:#4cc9f0}
 @media (max-width:800px){#sphere-stage{height:400px}.sphere-tile{width:84px;height:84px;margin:-42px 0 0 -42px}}
 </style>
 
@@ -369,16 +378,18 @@ layout: page
   var velY = 0, velX = 0, zoom = 1, targetZoom = 1;
   var dragging = false, lastX = 0, lastY = 0, moved = 0, pinchDist = 0;
   var pointers = {}, focused = null, idleTime = 0;
+  var autoplay = false, autoplayTimer = 0, autoplayIdx = 0, wallMode = false;
+  var captionEl = document.getElementById('sphere-caption');
   function build() {
     if (built) return;
     built = true;
     var links = document.querySelectorAll('.tl-photos a');
     links.forEach(function (a, i) {
       var img = a.querySelector('img');
-      if (img) photos.push({ src: img.getAttribute('src'), index: i });
+      if (img) photos.push({ src: img.getAttribute('src'), index: i, caption: img.getAttribute('alt') || '' });
     });
     if (!photos.length) return;
-    var count = Math.max(28, photos.length * 2);
+    var count = Math.max(42, photos.length * 3);
     var golden = Math.PI * (3 - Math.sqrt(5));
     for (var i = 0; i < count; i++) {
       var y = 1 - (i / (count - 1)) * 2;
@@ -401,15 +412,47 @@ layout: page
         y: y,
         z: Math.sin(theta) * r,
         photoIndex: photo.index,
-        focusAmt: 0
+        caption: photo.caption,
+        focusAmt: 0,
+        wallAmt: 0
       });
+    }
+    var stars = document.getElementById('sphere-stars');
+    if (stars && !stars.children.length) {
+      for (var s = 0; s < 70; s++) {
+        var dot = document.createElement('i');
+        var size = (Math.random() * 2 + 1).toFixed(1);
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = (Math.random() * 100) + '%';
+        dot.style.top = (Math.random() * 100) + '%';
+        dot.style.opacity = (0.15 + Math.random() * 0.5).toFixed(2);
+        dot.style.animationDuration = (6 + Math.random() * 10) + 's';
+        dot.style.animationDelay = (-Math.random() * 10) + 's';
+        stars.appendChild(dot);
+      }
     }
     requestAnimationFrame(tick);
   }
   function tick() {
     if (!sphereWrap.hidden && tiles.length) {
       idleTime += 1;
-      if (!dragging && !focused) {
+      if (autoplay && !dragging && !wallMode) {
+        autoplayTimer += 1;
+        if (autoplayTimer > 170) {
+          autoplayTimer = 0;
+          var front = tiles.filter(function (t) { return t.depth > 0.72; });
+          if (front.length) {
+            autoplayIdx = (autoplayIdx + 1) % front.length;
+            focused = front[autoplayIdx];
+          }
+        }
+      }
+      if (captionEl) {
+        var cap = focused ? focused.caption : '';
+        if (captionEl.textContent !== cap) captionEl.textContent = cap;
+      }
+      if (!dragging && !focused && !wallMode) {
         if (Math.abs(velY) > 0.0004 || Math.abs(velX) > 0.0004) {
           targetRotY += velY;
           targetRotX += velX;
@@ -449,6 +492,23 @@ layout: page
         } else if (focused) {
           opacity *= 0.35;
         }
+        var wallTarget = wallMode ? 1 : 0;
+        t.wallAmt += (wallTarget - t.wallAmt) * 0.09;
+        if (t.wallAmt > 0.003) {
+          var cols = stage.clientWidth < 560 ? 5 : 7;
+          var rows = Math.ceil(tiles.length / cols);
+          var idx = tiles.indexOf(t);
+          var col = idx % cols, row = Math.floor(idx / cols);
+          var cellW = stage.clientWidth / cols, cellH = stage.clientHeight / rows;
+          var wx = cellW * (col + 0.5), wy = cellH * (row + 0.5);
+          var wScale = Math.min(cellW, cellH) / 104;
+          var w = t.wallAmt;
+          px = px + (wx - px) * w;
+          py = py + (wy - py) * w;
+          scale = scale + (wScale - scale) * w;
+          opacity = opacity + (1 - opacity) * w;
+          t.el.style.filter = 'none';
+        }
         t.el.style.transform = 'translate(' + (px - cx) + 'px,' + (py - cy) + 'px) scale(' + scale.toFixed(3) + ')';
         t.el.style.opacity = opacity.toFixed(3);
         t.el.style.zIndex = focused === t ? 999 : Math.round(depth * 100);
@@ -479,6 +539,7 @@ layout: page
     dragging = true; moved = 0;
     lastX = e.clientX; lastY = e.clientY;
     velY = 0; velX = 0;
+    if (autoplay) { autoplay = false; focused = null; var ab = document.getElementById('sphere-autoplay'); if (ab) { ab.classList.remove('active'); ab.textContent = '自动播放'; } }
     try { stage.setPointerCapture(e.pointerId); } catch (err) {}
   });
   stage.addEventListener('pointermove', function (e) {
@@ -526,6 +587,21 @@ layout: page
   }
   stage.addEventListener('pointerup', endPointer);
   stage.addEventListener('pointercancel', endPointer);
+  var autoplayBtn = document.getElementById('sphere-autoplay');
+  var scatterBtn = document.getElementById('sphere-scatter');
+  if (autoplayBtn) autoplayBtn.addEventListener('click', function () {
+    autoplay = !autoplay;
+    autoplayTimer = 999;
+    if (!autoplay) focused = null;
+    autoplayBtn.classList.toggle('active', autoplay);
+    autoplayBtn.textContent = autoplay ? '停止播放' : '自动播放';
+  });
+  if (scatterBtn) scatterBtn.addEventListener('click', function () {
+    wallMode = !wallMode;
+    if (wallMode) { focused = null; autoplay = false; if (autoplayBtn) { autoplayBtn.classList.remove('active'); autoplayBtn.textContent = '自动播放'; } }
+    scatterBtn.classList.toggle('active', wallMode);
+    scatterBtn.textContent = wallMode ? '收回成球' : '散开成墙';
+  });
   stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
   stage.addEventListener('selectstart', function (e) { e.preventDefault(); });
   stage.addEventListener('wheel', function (e) {
