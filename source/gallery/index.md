@@ -67,6 +67,12 @@ layout: page
 </div>
 
 
+<div class="tl-item" data-year="2026" data-text="2026 6月 西安 钟楼 夜景 朋友 旅行">
+<div class="tl-date">2026 年 6 月</div>
+<div class="tl-photos"><a href="/images/gallery-2026-06-xian-bell-tower.svg"><img src="/images/gallery-2026-06-xian-bell-tower.svg" alt="西安钟楼夜景" loading="lazy"></a></div>
+<p class="tl-note">去西安找朋友玩，在钟楼那。</p>
+</div>
+
 <div class="tl-item" data-year="2025" data-text="2025 11月 健身 自拍 日常">
 <div class="tl-date">2025 年 11 月</div>
 <div class="tl-photos"><a href="/images/gallery-2025-11-gym-selfie.svg"><img src="/images/gallery-2025-11-gym-selfie.svg" alt="健身完后的自拍" loading="lazy"></a></div>
@@ -263,6 +269,7 @@ layout: page
 <script>
 (function () {
   var places = [
+    { name: '西安 · 钟楼', lat: 34.26, lng: 108.94, date: '2026 年 6 月', note: '去西安找朋友玩，在钟楼那。', keyword: '钟楼' },
     { name: '华山', lat: 34.48, lng: 110.09, date: '2026 年 6 月', note: '和朋友一起爬华山，看日出。', keyword: '华山' },
     { name: '都江堰', lat: 30.994, lng: 103.617, date: '2025 年 10 月', note: '和同学去玩，晚上的江水被灯光照成蓝色。', keyword: '都江堰' },
     { name: '成都 · 中国西部国际博览城', lat: 30.425, lng: 104.068, date: '2025 年 10 月', note: '第一次去漫展，碰到的一群 coser。', keyword: '漫展' },
