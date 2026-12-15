@@ -9,7 +9,7 @@ tags:
   - GitHub
 ---
 
-电脑端早就用 Obsidian Git 插件同步到 GitHub 私有仓库了。手机端一直是空白。
+笔记库先纳进了 Git，推到 GitHub 私有仓库。手机端一直是空白，电脑端后来也装了 Obsidian Git 插件改自动同步。
 
 这次把手机也接进去。条件就三条：不新建仓库，不动电脑端配置，手机端不启用 Obsidian Git。手机同步全交给 GitSync。两个客户端抢同一个 `.git`，迟早出事。
 
@@ -122,6 +122,31 @@ git status --short
 HEAD 和 origin/main 是同一个哈希，status 为空，就是本地和远端一致。
 
 冒烟测试：手机新建一篇测试笔记，GitSync 立即同步，电脑端 Pull，能看到文件。通了。
+
+## 电脑端：Obsidian Git 自动同步
+
+电脑端插件是后来才装的。目标：自动 commit + pull + push，手机端配置不动。
+
+最终配置五项：
+
+| 界面标签 | `data.json` 键 | 值 |
+| --- | --- | --- |
+| Auto commit-and-sync interval (minutes) | `autoSaveInterval` | `10` |
+| Auto commit-and-sync after stopping file edits | `autoBackupAfterFileChange` | `true` |
+| Pull on startup | `autoPullOnBoot` | `true` |
+| Pull on commit-and-sync | `pullBeforePush` | `true` |
+| Push on commit-and-sync | `disablePush` | `false` |
+
+装的时候又踩了四个坑：
+
+1. **插件根本没装。** `.obsidian/plugins/` 是空的，改 `data.json` 是凭空造配置，Obsidian 不会加载。先确认插件在不在，再改配置。启用还要写 `.obsidian/community-plugins.json` 为 `["obsidian-git"]`。
+2. **PowerShell 写 JSON 两个静默坑。** 单元素数组会被降级成字符串；`-Encoding UTF8` 写出的文件带 BOM，`JSON.parse` 不认。两个都不报错，只会「莫名其妙不生效」。给程序读的 JSON，用 `[IO.File]::WriteAllText` 加无 BOM 的 `UTF8Encoding($false)` 写死内容。
+3. **「停止编辑后提交」是防抖，不是定时。** 开了这个开关，计时从最后一次文件改动开始算，安静满 10 分钟才提交。改完等 1 分钟没提交，不是坏了。想立刻提交，命令面板跑 `Obsidian Git: Commit-and-sync`；想快，把间隔改成 1 分钟，或者关掉这个开关走纯定时。
+4. **schannel missing close_notify 是网络层问题。** 插件调 git 走 Windows 的 schannel，GitHub 直连被中断就报这个。不是认证错，也不是 remote 错。先重试，本地 commit 不受影响。长期让机器稳定走代理。
+
+验证过：重启 Obsidian，手机端的提交被自动拉到本地，Pull on startup 生效。
+
+自动同步能不能跑，看三件事：插件被加载、`data.json` 键名对、调度语义理解对。前两个看文件，第三个看源码。
 
 ## 总结
 
