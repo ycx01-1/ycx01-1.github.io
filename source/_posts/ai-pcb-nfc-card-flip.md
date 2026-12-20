@@ -1,6 +1,6 @@
 ---
 title: 让 AI 帮我画 PCB，翻车到什么程度
-date: 2026-12-21 00:30:00
+date: 2026-12-21 00:20:00
 categories:
   - 折腾
 tags:
