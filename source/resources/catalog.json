@@ -1,5 +1,20 @@
 [
   {
+    "title": "自动控制原理 · 做题方法",
+    "description": "每道题只写三件事：拿到题先做什么、下一步算什么、答案写成什么样。概念题、计算题固定套路，33页。",
+    "category": "复习资料",
+    "file": "/downloads/docs/auto-control-problem-solving.pdf",
+    "downloadName": "自动控制原理_做题方法.pdf",
+    "size": "21 MB",
+    "updated": "2026-12-26",
+    "tags": [
+      "自动控制原理",
+      "自控",
+      "期末",
+      "做题方法"
+    ]
+  },
+  {
     "title": "Java 期末三套题 · 完整试卷带答案",
     "description": "三套原卷，答案直接标在题上：选择打勾、填空填好、阅读给输出、编程给完整代码，在线看。",
     "category": "复习资料",
